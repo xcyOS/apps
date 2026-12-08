@@ -764,7 +764,7 @@ dependencies = [
 
 [[package]]
 name = "nemo-play"
-version = "3.3.0"
+version = "3.3.1"
 dependencies = [
  "calloop",
  "calloop-wayland-source",
