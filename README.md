@@ -1,22 +1,22 @@
-# nemo-view
+# neri-view
 
 English · [Русский](README.ru.md)
 
 An image viewer and quick editor for Wayland: opens at once, leafs through the folder, shows honest
 pixels when zoomed, rotates, flips, crops and saves. Its own renderer, no toolkit. Part of the
-[Nemo](https://github.com/HamzaAkramv15/nemo) desktop, and works on its own on any Wayland compositor:
-no nemo shell needed.
+[Neri](https://github.com/HamzaAkramv15/neri) desktop, and works on its own on any Wayland compositor:
+no neri shell needed.
 
-| neutral look (`plain`) | pixel look (`nemo`) |
+| neutral look (`plain`) | pixel look (`neri`) |
 |---|---|
-| ![nemo-view in the neutral look](.github/assets/plain.png) | ![nemo-view in the pixel look](.github/assets/pixel.png) |
+| ![neri-view in the neutral look](.github/assets/plain.png) | ![neri-view in the pixel look](.github/assets/pixel.png) |
 
 ## What it does
 
 - PNG, JPEG, GIF and WebP (animated too), BMP, ICO, TGA, PNM; the neighbours decode ahead.
 - Fit, actual size, zoom to the cursor with sharp pixels, pan; the theme's background, black or
   light, a checkerboard under transparent pictures.
-- Rotate, flip, crop, undo; save over the file or as a new one (through nemo-files' dialog when it
+- Rotate, flip, crop, undo; save over the file or as a new one (through neri-files' dialog when it
   is installed).
 - A slideshow, full screen, file details, copy to the clipboard, to the trash, «set as wallpaper».
 
@@ -25,26 +25,26 @@ no nemo shell needed.
 **One file** (x86_64, glibc 2.34 or newer):
 
 ```sh
-curl -LO https://github.com/HamzaAkramv15/nemo/releases/latest/download/nemo-view
-chmod +x nemo-view
-./nemo-view install
+curl -LO https://github.com/HamzaAkramv15/neri/releases/latest/download/neri-view
+chmod +x neri-view
+./neri-view install
 ```
 
 No Rust and no root. `install` asks the language, the look and whether pictures should open in it
 by default, lists what it will change and writes into `~/.local` only after your yes (`--yes` takes
 the defaults, `--all` says yes to every question).
 
-**From source** (Rust 1.89 or newer): `git clone https://github.com/HamzaAkramv15/nemo-view`, then
-`cargo build --release --locked` and `target/release/nemo-view install`. The drawing library,
-nemo-px, comes with the build from the [Nemo](https://github.com/HamzaAkramv15/nemo) repository.
+**From source** (Rust 1.89 or newer): `git clone https://github.com/HamzaAkramv15/neri-view`, then
+`cargo build --release --locked` and `target/release/neri-view install`. The drawing library,
+neri-px, comes with the build from the [Neri](https://github.com/HamzaAkramv15/neri) repository.
 
-It needs wayland and libxkbcommon (`nemo-view deps`); `nemo-view uninstall` takes everything back.
+It needs wayland and libxkbcommon (`neri-view deps`); `neri-view uninstall` takes everything back.
 
 ## Use
 
 ```sh
-nemo-view [FILE|FOLDER…]    # a picture and its folder, or a folder from the first picture
-nemo-view shot -o DIR       # the window as PNG without Wayland
+neri-view [FILE|FOLDER…]    # a picture and its folder, or a folder from the first picture
+neri-view shot -o DIR       # the window as PNG without Wayland
 ```
 
 | Keys | |
@@ -58,7 +58,7 @@ nemo-view shot -o DIR       # the window as PNG without Wayland
 | W, E, Delete | set as wallpaper, open its folder, to the trash |
 | Esc, Ctrl+Q | close |
 
-«Set as wallpaper» outside the nemo desktop runs the command in `wallpaperCmd` of `style.json`,
+«Set as wallpaper» outside the neri desktop runs the command in `wallpaperCmd` of `style.json`,
 `{}` is the picture: `"wallpaperCmd": "swww img {}"`, `"swaybg -m fill -i {}"` or anything else.
 The path goes as its own argument, never through a shell.
 
@@ -70,12 +70,12 @@ restyles itself the moment you save them:
 
 | File | What |
 |---|---|
-| `~/.config/nemo/style.json` | the look of every nemo program: write a theme once, all of them take it |
-| `~/.config/nemo/style.view.json` | what nemo-view does differently (only those keys) |
+| `~/.config/neri/style.json` | the look of every neri program: write a theme once, all of them take it |
+| `~/.config/neri/style.view.json` | what neri-view does differently (only those keys) |
 
 | Key | Values |
 |---|---|
-| `preset` | `plain` (neutral) or `nemo` (pixel art: whole pixels, notched corners, the Tiny5 font inside the binary) |
+| `preset` | `plain` (neutral) or `neri` (pixel art: whole pixels, notched corners, the Tiny5 font inside the binary) |
 | `palette`, `accent` | `blood`, `ash`, `sakura`, `amber`, `venom`, `ice`, `dusk`; or any `#rrggbb`: the rest of the palette is made from it |
 | `light` | `true` or `false`; absent: as the system |
 | `corners`, `radius` | `notch`, `round` or `square`; the radius in pixels |
@@ -87,9 +87,9 @@ restyles itself the moment you save them:
 | `lang` | `ru`, `en`, `pt-BR`, `es`, `de`, `fr`, `uk`, `pl`; empty: as the system |
 | `wallpaperCmd` | the «set as wallpaper» command, see above |
 
-For example the pixel look in amber: `{ "preset": "nemo", "palette": "amber" }`, or a neutral light
+For example the pixel look in amber: `{ "preset": "neri", "palette": "amber" }`, or a neutral light
 one with square corners: `{ "preset": "plain", "light": true, "corners": "square" }`. Inside the
-nemo desktop the shell writes `style.json` itself; `style.view.json` still wins.
+neri desktop the shell writes `style.json` itself; `style.view.json` still wins.
 
 ## License
 
