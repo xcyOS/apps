@@ -1,16 +1,16 @@
-# nemo-play
+# neri-play
 
 [English](README.md) · Русский
 
 Плеер видео и музыки для Wayland: своё окно и управление, а всё, что касается форматов, отдано
 libmpv, которая подгружается при запуске: любые контейнеры и кодеки, что знает ffmpeg, аппаратное
 декодирование, субтитры, дорожки звука, потоки по ссылке. Часть рабочего стола
-[Nemo](https://github.com/HamzaAkramv15/nemo), которая работает и сама по себе в любом
-Wayland-композиторе: шелл nemo не нужен.
+[Neri](https://github.com/HamzaAkramv15/neri), которая работает и сама по себе в любом
+Wayland-композиторе: шелл neri не нужен.
 
-| нейтральный вид (`plain`) | пиксельный вид (`nemo`) |
+| нейтральный вид (`plain`) | пиксельный вид (`neri`) |
 |---|---|
-| ![nemo-play в нейтральном виде](.github/assets/plain.png) | ![nemo-play в пиксельном виде](.github/assets/pixel.png) |
+| ![neri-play в нейтральном виде](.github/assets/plain.png) | ![neri-play в пиксельном виде](.github/assets/pixel.png) |
 
 ## Что умеет
 
@@ -25,31 +25,31 @@ Wayland-композиторе: шелл nemo не нужен.
 **Один файл** (x86_64, glibc 2.34 или новее) и libmpv из твоего дистрибутива (`mpv` или `libmpv`):
 
 ```sh
-curl -LO https://github.com/HamzaAkramv15/nemo/releases/latest/download/nemo-play
-chmod +x nemo-play
-./nemo-play install
+curl -LO https://github.com/HamzaAkramv15/neri/releases/latest/download/neri-play
+chmod +x neri-play
+./neri-play install
 ```
 
 Без Rust и root. `install` спросит язык, вид и открывать ли видео и музыку в нём по умолчанию,
 покажет, что изменит, и запишет в `~/.local` только после твоего «да» (`--yes` берёт ответы по
 умолчанию, `--all` отвечает «да» на всё).
 
-**Из исходников** (Rust 1.89 или новее): `git clone https://github.com/HamzaAkramv15/nemo-play`, затем
-`cargo build --release --locked` и `target/release/nemo-play install`. Для сборки libmpv не нужна:
-она открывается при запуске. Библиотека рисования nemo-px приходит при сборке из репозитория
-[Nemo](https://github.com/HamzaAkramv15/nemo).
+**Из исходников** (Rust 1.89 или новее): `git clone https://github.com/HamzaAkramv15/neri-play`, затем
+`cargo build --release --locked` и `target/release/neri-play install`. Для сборки libmpv не нужна:
+она открывается при запуске. Библиотека рисования neri-px приходит при сборке из репозитория
+[Neri](https://github.com/HamzaAkramv15/neri).
 
-Нужны wayland, libxkbcommon и libmpv (`nemo-play deps`); `nemo-play uninstall` убирает всё обратно.
+Нужны wayland, libxkbcommon и libmpv (`neri-play deps`); `neri-play uninstall` убирает всё обратно.
 
 ## Как пользоваться
 
 ```sh
-nemo-play [ФАЙЛ|ПАПКА|URL…]
-nemo-play shot -o ПАПКА     # окно в PNG без Wayland и без mpv
-NEMO_PLAY_OPTS="hwdec=no,sub-font-size=40" nemo-play film.mkv   # любая опция mpv
+neri-play [ФАЙЛ|ПАПКА|URL…]
+neri-play shot -o ПАПКА     # окно в PNG без Wayland и без mpv
+NERI_PLAY_OPTS="hwdec=no,sub-font-size=40" neri-play film.mkv   # любая опция mpv
 ```
 
-Свой `mpv.conf` nemo-play не читает: `NEMO_PLAY_OPTS` принимает пары `ключ=значение` через запятую.
+Свой `mpv.conf` neri-play не читает: `NERI_PLAY_OPTS` принимает пары `ключ=значение` через запятую.
 
 | Клавиши | |
 |---|---|
@@ -71,12 +71,12 @@ NEMO_PLAY_OPTS="hwdec=no,sub-font-size=40" nemo-play film.mkv   # любая о�
 
 | Файл | Что |
 |---|---|
-| `~/.config/nemo/style.json` | вид всех программ nemo: тема пишется один раз, все её берут |
-| `~/.config/nemo/style.play.json` | чем nemo-play отличается (только эти ключи) |
+| `~/.config/neri/style.json` | вид всех программ neri: тема пишется один раз, все её берут |
+| `~/.config/neri/style.play.json` | чем neri-play отличается (только эти ключи) |
 
 | Ключ | Значения |
 |---|---|
-| `preset` | `plain` (нейтральный) или `nemo` (пиксель-арт: целые пиксели, углы с вырезом, шрифт Tiny5 внутри бинаря) |
+| `preset` | `plain` (нейтральный) или `neri` (пиксель-арт: целые пиксели, углы с вырезом, шрифт Tiny5 внутри бинаря) |
 | `palette`, `accent` | `blood`, `ash`, `sakura`, `amber`, `venom`, `ice`, `dusk`; или любой `#rrggbb`: остальная палитра строится от него |
 | `light` | `true` или `false`; нет ключа — как в системе |
 | `corners`, `radius` | `notch`, `round` или `square`; радиус в пикселях |
@@ -87,9 +87,9 @@ NEMO_PLAY_OPTS="hwdec=no,sub-font-size=40" nemo-play film.mkv   # любая о�
 | `colors` | любой из `bg panel surface surfaceHi codeBg border dim accent deep glow bright selection text textDim textFaint onAccent textHi ok warn` |
 | `lang` | `ru`, `en`, `pt-BR`, `es`, `de`, `fr`, `uk`, `pl`; пусто — как в системе |
 
-Например, управление в пиксельном виде и красном цвете темы: `{ "preset": "nemo", "palette":
+Например, управление в пиксельном виде и красном цвете темы: `{ "preset": "neri", "palette":
 "blood" }`, или прямоугольное и плоское: `{ "preset": "plain", "corners": "square", "shadow": "none" }`.
-В рабочем столе nemo `style.json` пишет сам шелл; `style.play.json` всё равно главнее.
+В рабочем столе neri `style.json` пишет сам шелл; `style.play.json` всё равно главнее.
 
 ## Лицензия
 
