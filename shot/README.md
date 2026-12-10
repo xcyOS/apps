@@ -1,15 +1,11 @@
-# neri-shot
+# xcy-shot
 
-English · [Русский](README.ru.md)
+Screenshots, marks, colour picker, text and QR from the screen. Part of [xcyOS-apps](../README.md), the app set of the xcyOS desktop
+(xcywm + xcyshell). It works on any Wayland compositor, xcyshell not required.
 
-A screenshot tool for Wayland: the screen freezes, you select, mark up, copy or save, read the text
-or a QR code off it. Works on any compositor with layer-shell and screencopy (niri, Hyprland, Sway,
-river, KDE). Part of the [Neri](https://github.com/HamzaAkramv15/neri) desktop, and works on its own:
-no neri shell needed.
-
-| neutral look (`plain`) | pixel look (`neri`) |
+| neutral look (`plain`) | pixel look (`xcyshell`) |
 |---|---|
-| ![neri-shot in the neutral look](.github/assets/plain.png) | ![neri-shot in the pixel look](.github/assets/pixel.png) |
+| ![xcy-shot in the neutral look](../assets/shot/plain.png) | ![xcy-shot in the pixel look](../assets/shot/pixel.png) |
 
 ## What it does
 
@@ -20,107 +16,17 @@ no neri shell needed.
 - A colour picker with a loupe: the colour under the cursor as `#rrggbb` into the clipboard.
 - Text from the selection (tesseract, English and Russian on the same picture) and QR codes (zbar)
   into the clipboard.
-- Copy, save into a folder, or «save as» through neri-files' dialog (or zenity); a notification with
+- Copy, save into a folder, or «save as» through xcy-files' dialog (or zenity); a notification with
   a thumbnail and «open» and «folder» buttons.
 
 ## Install
 
-**One file** (x86_64, glibc 2.34 or newer) and `grim` and `wl-clipboard` from your distribution:
+On xcyOS it comes with the desktop (`xbps-install xcy-apps`). From source, at the top of this
+repository: `cargo build --release -p xcy-shot`.
 
-```sh
-curl -LO https://github.com/HamzaAkramv15/neri/releases/latest/download/neri-shot
-chmod +x neri-shot
-./neri-shot install
-```
+Runtime: wl-clipboard, tesseract (optional), zbar (optional).
 
-No Rust and no root. `install` asks the language and the look, lists what it will change and writes
-into `~/.local` only after your yes (`--yes` takes the defaults).
+## Credits
 
-**From source** (Rust 1.89 or newer): `git clone https://github.com/HamzaAkramv15/neri-shot`, then
-`cargo build --release --locked` and `target/release/neri-shot install`. The drawing library,
-neri-px, comes with the build from the [Neri](https://github.com/HamzaAkramv15/neri) repository.
-
-`neri-shot deps` lists what it uses: grim and wl-clipboard; optional tesseract with the `eng` and
-`rus` data (text), zbar (QR), neri-files or zenity («save as»). `neri-shot uninstall` takes
-everything back.
-
-## Use
-
-Bind it to a key in your compositor, for example in niri:
-
-```kdl
-binds {
-    Print { spawn "neri-shot"; }
-    Shift+Print { spawn "neri-shot" "screen"; }
-}
-```
-
-```sh
-neri-shot [area|window|screen] [--delay SECONDS]   # a second start closes the open overlay
-neri-shot pick                                     # the colour picker (Super+/ in neri): see below
-neri-shot ocr FILE                                 # the text of a picture to stdout
-neri-shot shot -o DIR                              # the overlay as PNG without Wayland
-```
-
-| Keys | |
-|---|---|
-| Space or Enter, Esc | done (copy and save as set below), cancel |
-| Tab, W, F | area, window, screen in turn; the window; the screen under the cursor |
-| 1 … 8 | select, pen, frame, arrow, marker, mosaic, number, colour picker |
-| arrows, Shift+arrows | move the selection by 1 or 10 pixels |
-| Ctrl+C | copy the selection; with nothing selected, the colour under the cursor |
-| Ctrl+S | save as… |
-| Ctrl+Z, Ctrl+Shift+Z or Ctrl+Y | undo, redo |
-
-## Settings
-
-`~/.config/neri/shot.json`:
-
-| Key | Default | What |
-|---|---|---|
-| `dir` | empty | where to save; empty: `Pictures/Screenshots` |
-| `copy`, `save` | `true`, `true` | what «done» does: into the clipboard, into the folder |
-| `confirm` | `space` | `space`: done by Space or Enter; `instant`: as soon as you let go of the mouse |
-| `loupe` | `true` | the magnifier next to the cursor |
-| `notify` | `true` | a notification with the picture |
-| `delay` | `3` | the seconds of the ◷ timer button |
-| `prefix` | `neri` | the start of the file name |
-| `recordAudio` | `off` | sound of screen recordings: `off`, `mic` (default microphone), `system` (what is playing) |
-| `recordDir` | `` | folder of screen recordings; empty: `~/Videos` |
-| `recordFps` | `0` | recording frame rate: `0` as the screen, `30` or `60` |
-
-## Look and themes
-
-Without any configuration it takes a neutral look: the system font, rounded corners, soft shadows,
-light or dark as your system is set. Every part of it can be changed in two files:
-
-| File | What |
-|---|---|
-| `~/.config/neri/style.json` | the look of every neri program: write a theme once, all of them take it |
-| `~/.config/neri/style.shot.json` | what neri-shot does differently (only those keys) |
-
-| Key | Values |
-|---|---|
-| `preset` | `plain` (neutral) or `neri` (pixel art: whole pixels, notched corners, the Tiny5 font inside the binary) |
-| `palette`, `accent` | `blood`, `ash`, `sakura`, `amber`, `venom`, `ice`, `dusk`; or any `#rrggbb`: the rest of the palette is made from it |
-| `light` | `true` or `false`; absent: as the system |
-| `corners`, `radius` | `notch`, `round` or `square`; the radius in pixels |
-| `shadow`, `bevel` | `hard`, `soft` or `none`; a raised edge on buttons |
-| `font` | a font family |
-| `animations`, `animSpeed` | on or off; their length (0.5 fast, 2 slow) |
-| `colors` | any of `bg panel surface surfaceHi codeBg border dim accent deep glow bright selection text textDim textFaint onAccent textHi ok warn` |
-| `lang` | `ru`, `en`, `pt-BR`, `es`, `de`, `fr`, `uk`, `pl`; empty: as the system |
-
-The overlay reads them at every start. Inside the neri desktop the shell writes `style.json` itself
-and has a «screenshots» settings tab for `shot.json`.
-
-## License
-
-MIT
-
-Screen recording: press the **record** button in the top bar of the overlay (it records the selected area, or the whole monitor; the same button stops it), or run `neri-shot record [screen|area] [--audio]`; the shell binds `Shift+Print`. Needs `wf-recorder`; videos go to `~/Videos`.
-
-## Colour picker (`neri-shot pick`)
-
-The frozen screen, undimmed, with the dashed crosshair and a 17×17 magnifying grid (the middle pixel marked, the colour and the coordinates under it). **Click** or **Enter** picks the colour under the pointer and copies it; **Tab** changes the format (hex, rgb, hsl) and the choice is remembered; the **arrows** move the point by one pixel (**Shift**: ten) for an exact pick; the last twelve picks are in a strip at the bottom (click, or **1–9**, copies one again) with the contrast of the newest against the one before (WCAG ratio and level); **A** makes the newest the accent colour of the desktop (`neri-shell config set accent`; an accent of your own turns off «colours follow the wallpaper»); **Esc** or the right button leaves. The history is `~/.local/state/neri/colorpick.json`.
-
+Forked from [neri-shot](https://github.com/HamzaAkramv15/neri-shot) by Hamza Akram, itself built on
+[yami-shot](https://github.com/Trendorin/yami-shot) by Trendorin. MIT, see [LICENSE](LICENSE).

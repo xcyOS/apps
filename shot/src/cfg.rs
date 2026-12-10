@@ -1,8 +1,8 @@
-// Настройки neri-shot: ~/.config/neri/shot.json (вид — отдельно, style.json и style.shot.json).
+// Настройки xcy-shot: ~/.config/xcyshell/shot.json (вид — отдельно, style.json и style.shot.json).
 
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
-use neri_px::paths;
+use xcyshell_px::paths;
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 #[serde(default, rename_all = "camelCase")]
@@ -29,12 +29,12 @@ pub struct Cfg {
 
 impl Default for Cfg {
     fn default() -> Cfg {
-        Cfg { dir: String::new(), copy: true, save: true, loupe: true, notify: true, delay: 3, confirm: "space".into(), prefix: "neri".into(), record_audio: "off".into(), record_dir: String::new(), record_fps: 0 }
+        Cfg { dir: String::new(), copy: true, save: true, loupe: true, notify: true, delay: 3, confirm: "space".into(), prefix: "xcyshell".into(), record_audio: "off".into(), record_dir: String::new(), record_fps: 0 }
     }
 }
 
 fn path() -> PathBuf {
-    paths::config_dir().join("neri/shot.json")
+    paths::config_dir().join("xcyshell/shot.json")
 }
 
 impl Cfg {

@@ -1,15 +1,11 @@
-# neri-play
+# xcy-play
 
-English · [Русский](README.ru.md)
+Video and music player on libmpv. Part of [xcyOS-apps](../README.md), the app set of the xcyOS desktop
+(xcywm + xcyshell). It works on any Wayland compositor, xcyshell not required.
 
-A video and music player for Wayland: its own window and controls, and everything about formats
-left to libmpv, loaded at start: every container and codec ffmpeg knows, hardware decoding,
-subtitles, audio tracks, streams by URL. Part of the [Neri](https://github.com/HamzaAkramv15/neri)
-desktop, and works on its own on any Wayland compositor: no neri shell needed.
-
-| neutral look (`plain`) | pixel look (`neri`) |
+| neutral look (`plain`) | pixel look (`xcyshell`) |
 |---|---|
-| ![neri-play in the neutral look](.github/assets/plain.png) | ![neri-play in the pixel look](.github/assets/pixel.png) |
+| ![xcy-play in the neutral look](../assets/play/plain.png) | ![xcy-play in the pixel look](../assets/play/pixel.png) |
 
 ## What it does
 
@@ -21,77 +17,12 @@ desktop, and works on its own on any Wayland compositor: no neri shell needed.
 
 ## Install
 
-**One file** (x86_64, glibc 2.34 or newer) and libmpv from your distribution (`mpv` or `libmpv`):
+On xcyOS it comes with the desktop (`xbps-install xcy-apps`). From source, at the top of this
+repository: `cargo build --release -p xcy-play`.
 
-```sh
-curl -LO https://github.com/HamzaAkramv15/neri/releases/latest/download/neri-play
-chmod +x neri-play
-./neri-play install
-```
+Runtime: mpv (libmpv).
 
-No Rust and no root. `install` asks the language, the look and whether video and music should open
-in it by default, lists what it will change and writes into `~/.local` only after your yes (`--yes`
-takes the defaults, `--all` says yes to every question).
+## Credits
 
-**From source** (Rust 1.89 or newer): `git clone https://github.com/HamzaAkramv15/neri-play`, then
-`cargo build --release --locked` and `target/release/neri-play install`. libmpv is not needed to
-build: it is opened at run time. The drawing library, neri-px, comes with the build from the
-[Neri](https://github.com/HamzaAkramv15/neri) repository.
-
-It needs wayland, libxkbcommon and libmpv (`neri-play deps`); `neri-play uninstall` takes
-everything back.
-
-## Use
-
-```sh
-neri-play [FILE|FOLDER|URL…]
-neri-play shot -o DIR       # the window as PNG without Wayland and without mpv
-NERI_PLAY_OPTS="hwdec=no,sub-font-size=40" neri-play film.mkv   # any mpv option
-```
-
-neri-play does not read mpv's own `mpv.conf`: `NERI_PLAY_OPTS` takes `key=value` pairs separated
-by commas.
-
-| Keys | |
-|---|---|
-| Space or K, Enter or F | pause, full screen |
-| ←, →, J | seek back and forward, 10 seconds back |
-| ↑, ↓, M | volume, mute |
-| PageUp, PageDown or P, N | previous and next in the folder |
-| [, ], Backspace | slower, faster, normal speed |
-| , and . | a frame back and forward |
-| A, S, L | next audio track, next subtitles, loop the file |
-| X, C, I, E | pixel scaling, save the frame, details, open its folder |
-| Home, Esc or Q | from the start, close |
-
-## Look and themes
-
-Without any configuration it takes a neutral look: the system font, rounded corners, soft shadows,
-light or dark as your system is set. Every part of it can be changed in two files, and the window
-restyles itself the moment you save them:
-
-| File | What |
-|---|---|
-| `~/.config/neri/style.json` | the look of every neri program: write a theme once, all of them take it |
-| `~/.config/neri/style.play.json` | what neri-play does differently (only those keys) |
-
-| Key | Values |
-|---|---|
-| `preset` | `plain` (neutral) or `neri` (pixel art: whole pixels, notched corners, the Tiny5 font inside the binary) |
-| `palette`, `accent` | `blood`, `ash`, `sakura`, `amber`, `venom`, `ice`, `dusk`; or any `#rrggbb`: the rest of the palette is made from it |
-| `light` | `true` or `false`; absent: as the system |
-| `corners`, `radius` | `notch`, `round` or `square`; the radius in pixels |
-| `shadow`, `bevel` | `hard`, `soft` or `none`; a raised edge on buttons |
-| `reveal` | how panels appear: `fade`, `none`, `dither`, `scan`, `noise`, `wipe`, `blocks` |
-| `font` | a font family |
-| `animations`, `animSpeed` | on or off; their length (0.5 fast, 2 slow) |
-| `colors` | any of `bg panel surface surfaceHi codeBg border dim accent deep glow bright selection text textDim textFaint onAccent textHi ok warn` |
-| `lang` | `ru`, `en`, `pt-BR`, `es`, `de`, `fr`, `uk`, `pl`; empty: as the system |
-
-For example the controls in the pixel look and the theme's red: `{ "preset": "neri", "palette":
-"blood" }`, or square and flat: `{ "preset": "plain", "corners": "square", "shadow": "none" }`.
-Inside the neri desktop the shell writes `style.json` itself; `style.play.json` still wins.
-
-## License
-
-MIT
+Forked from [neri-play](https://github.com/HamzaAkramv15/neri-play) by Hamza Akram, itself built on
+[yami-play](https://github.com/Trendorin/yami-play) by Trendorin. MIT, see [LICENSE](LICENSE).

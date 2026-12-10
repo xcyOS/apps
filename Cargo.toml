@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = ["files", "view", "play", "shot"]
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+panic = "unwind"

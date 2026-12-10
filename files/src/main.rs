@@ -1,16 +1,16 @@
-// neri-files — файловый менеджер для Wayland. Своё окно, свой рендер в shm,
+// xcy-files — файловый менеджер для Wayland. Своё окно, свой рендер в shm,
 // никаких тулкитов: ~3 МБ бинарь, десяток мегабайт памяти. Тот же бинарь — диалог выбора
 // файлов для xdg-desktop-portal (браузеры, Telegram, всё на GTK/Qt через портал).
 //
-//   neri-files [ПАПКА…]                открыть окно (каждая папка — вкладка)
-//   neri-files --pick open|save|dir    диалог: выбранные пути — в stdout по строке
+//   xcy-files [ПАПКА…]                открыть окно (каждая папка — вкладка)
+//   xcy-files --pick open|save|dir    диалог: выбранные пути — в stdout по строке
 //        [--multiple] [--title T] [--accept T] [--name ИМЯ] [--folder ПАПКА]
 //        [--filter "Name|*.png;*.jpg|image/*"]…
-//   neri-files --portal                бэкенд org.freedesktop.impl.portal.FileChooser и
+//   xcy-files --portal                бэкенд org.freedesktop.impl.portal.FileChooser и
 //                                      org.freedesktop.FileManager1 («показать в папке»)
-//   neri-files --props ФАЙЛ…           свойства файлов
-//   neri-files --unlock /dev/…         пароль зашифрованного диска (спрашивает и neri-agents)
-//   neri-files shot [ЦЕЛЬ…] [--lang en] [-o ПАПКА]   снимки окна в PNG без Wayland
+//   xcy-files --props ФАЙЛ…           свойства файлов
+//   xcy-files --unlock /dev/…         пароль зашифрованного диска (спрашивает и xcyshell-agents)
+//   xcy-files shot [ЦЕЛЬ…] [--lang en] [-o ПАПКА]   снимки окна в PNG без Wayland
 
 mod setup;
 mod storage;
@@ -46,7 +46,7 @@ mod trash;
 mod watch;
 mod wayland;
 
-pub use neri_px::{font, gfx, icons, look, paths, theme, ui};
+pub use xcyshell_px::{font, gfx, icons, look, paths, theme, ui};
 
 use std::path::PathBuf;
 
@@ -97,7 +97,7 @@ fn pick_from_args(args: &[String]) -> (fm::Pick, Vec<PathBuf>) {
     (p, dirs)
 }
 
-/// выбранное — на stdout. Строками (шелл, neri-shot): имя с переводом строки так не передать — оно
+/// выбранное — на stdout. Строками (шелл, xcy-shot): имя с переводом строки так не передать — оно
 /// пропускается, иначе подсунуло бы лишний путь. С --null (портал): номер выбранного фильтра, потом
 /// пути байтами как есть, каждое поле — с \0 в конце
 fn put_picked(v: &[PathBuf], filter: usize, null: bool) {
@@ -113,7 +113,7 @@ fn put_picked(v: &[PathBuf], filter: usize, null: bool) {
     } else {
         for p in v {
             if p.as_os_str().as_bytes().contains(&b'\n') {
-                eprintln!("neri-files: {p:?} has a line break in its name, left out");
+                eprintln!("xcy-files: {p:?} has a line break in its name, left out");
                 continue;
             }
             let _ = writeln!(o, "{}", p.display());
@@ -123,18 +123,18 @@ fn put_picked(v: &[PathBuf], filter: usize, null: bool) {
 }
 
 fn main() {
-    neri_px::paths::migrate_legacy();
+    xcyshell_px::paths::migrate_legacy();
     let args: Vec<String> = std::env::args().collect();
-    if let Some(c) = neri_px::install::dispatch(&setup::SPEC, &args[1..]) {
+    if let Some(c) = xcyshell_px::install::dispatch(&setup::SPEC, &args[1..]) {
         std::process::exit(c);
     }
     match args.get(1).map(|s| s.as_str()) {
         Some("--version") => {
-            println!("neri-files {}", env!("CARGO_PKG_VERSION"));
+            println!("xcy-files {}", env!("CARGO_PKG_VERSION"));
             return;
         }
         Some("-h") | Some("--help") => {
-            println!("neri-files [DIR…] | install | uninstall | deps | --unlock /dev/… | --pick open|save|dir [--multiple] [--title T] [--accept T] [--name N] [--folder DIR] [--filter 'Name|*.ext;mime/type']… [--null] | --portal | --portal-reload | shot [TARGET…] [--lang en] [-o DIR]");
+            println!("xcy-files [DIR…] | install | uninstall | deps | --unlock /dev/… | --pick open|save|dir [--multiple] [--title T] [--accept T] [--name N] [--folder DIR] [--filter 'Name|*.ext;mime/type']… [--null] | --portal | --portal-reload | shot [TARGET…] [--lang en] [-o DIR]");
             return;
         }
         Some("shot") => std::process::exit(shot::run(&args[2..])),
@@ -142,8 +142,8 @@ fn main() {
         Some("--portal-reload") => std::process::exit(portal::reload()),
         _ => {}
     }
-    // через 15 с старт позади и окно открыто: код старта — из памяти (neri_px::shed_code)
-    neri_px::shed_code_later(15);
+    // через 15 с старт позади и окно открыто: код старта — из памяти (xcyshell_px::shed_code)
+    xcyshell_px::shed_code_later(15);
     let look = look::Look::load("files");
     i18n::set(&look.lang);
     let cfg = cfg::Cfg::load();

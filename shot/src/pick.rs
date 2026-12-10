@@ -1,14 +1,14 @@
-// Colour picker (`neri-shot pick`, Super+/): the frozen screen with the magnifying grid and the crosshair of the area picker,
+// Colour picker (`xcy-shot pick`, Super+/): the frozen screen with the magnifying grid and the crosshair of the area picker,
 // but for colours. Click (or Enter) picks the colour under the pointer and copies it in the chosen format; Tab changes the
 // format (hex, rgb, hsl) and the choice is remembered; arrows move the point by one pixel (Shift: ten) for exact picks; the last
 // twelve picks sit in a strip at the bottom (click copies one again, 1–9 too), with the contrast between the two newest;
-// «A» makes the newest the accent colour of the desktop; Esc or the right button leaves. History: ~/.local/state/neri/colorpick.json.
+// «A» makes the newest the accent colour of the desktop; Esc or the right button leaves. History: ~/.local/state/xcyshell/colorpick.json.
 // i18n: Russian keys like everywhere (the table in i18n.rs)
 
 use crate::draw::{Act, Ui};
-use neri_px::font::PX;
-use neri_px::gfx::{BoxStyle, Img, C, R};
-use neri_px::ui::{Cur, Tone};
+use xcyshell_px::font::PX;
+use xcyshell_px::gfx::{BoxStyle, Img, C, R};
+use xcyshell_px::ui::{Cur, Tone};
 use std::path::PathBuf;
 use std::time::Instant;
 
@@ -56,7 +56,7 @@ pub struct PickState {
 }
 
 fn file() -> PathBuf {
-    neri_px::paths::state_dir().join("colorpick.json")
+    xcyshell_px::paths::state_dir().join("colorpick.json")
 }
 
 impl PickState {
@@ -68,7 +68,7 @@ impl PickState {
 
     pub fn save(&self) {
         let h: Vec<String> = self.history.iter().map(|c| format!("#{c:06x}")).collect();
-        let _ = std::fs::create_dir_all(neri_px::paths::state_dir());
+        let _ = std::fs::create_dir_all(xcyshell_px::paths::state_dir());
         let _ = std::fs::write(file(), serde_json::json!({ "format": self.fmt.key(), "history": h }).to_string());
     }
 
@@ -340,7 +340,7 @@ impl crate::app::App {
             let hex = format!("#{c:06x}");
             let h2 = hex.clone();
             self.work(move || {
-                let _ = std::process::Command::new("neri-shell").args(["config", "set", "accent", &h2]).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null()).status();
+                let _ = std::process::Command::new("xcyshelld").args(["config", "set", "accent", &h2]).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null()).status();
             });
             if let Some(pk) = self.snap.as_mut().and_then(|s| s.pick.as_mut()) {
                 pk.note = Some((crate::tf!("акцент рабочего стола: {}", "the desktop's accent: {}", "destaque da área de trabalho: {}", hex), Instant::now()));

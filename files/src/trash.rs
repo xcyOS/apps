@@ -1,12 +1,12 @@
 // Корзина по спецификации freedesktop: ~/.local/share/Trash для домашнего диска,
 // <точка монтирования>/.Trash-<uid> для остальных. Общая с Dolphin, Nautilus, gio trash.
-// Положить в неё и проверки корзины на чужом диске — neri_px::trash (то же у neri-view); здесь —
+// Положить в неё и проверки корзины на чужом диске — xcyshell_px::trash (то же у xcy-view); здесь —
 // список, возврат, очистка.
 
 use crate::fsx::Entry;
 use std::path::{Path, PathBuf};
-pub use neri_px::trash::home_trash;
-use neri_px::trash::{real_trash, uid};
+pub use xcyshell_px::trash::home_trash;
+use xcyshell_px::trash::{real_trash, uid};
 
 /// откуда удалён файл по строке «Path=» его .trashinfo. Домашняя корзина (top нет) — путь как записан.
 /// Корзина на чужом диске — только место на этом же диске: путь относительно его корня и не выше его
@@ -41,9 +41,9 @@ fn parse_stamp(s: &str) -> i64 {
 
 /// в корзину; Ok(путь в корзине)
 pub fn put(p: &Path) -> Result<PathBuf, String> {
-    neri_px::trash::put(p).map_err(|e| match e {
-        neri_px::trash::PutErr::NoTrash => crate::i18n::tr("корзина недоступна").to_string(),
-        neri_px::trash::PutErr::Io(e) => crate::fsx::err_text(&e),
+    xcyshell_px::trash::put(p).map_err(|e| match e {
+        xcyshell_px::trash::PutErr::NoTrash => crate::i18n::tr("корзина недоступна").to_string(),
+        xcyshell_px::trash::PutErr::Io(e) => crate::fsx::err_text(&e),
     })
 }
 

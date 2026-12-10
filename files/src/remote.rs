@@ -326,7 +326,7 @@ pub fn mount(uri: &str, auth: &Auth) -> Mounted {
     if ok || e.contains("already mounted") {
         if dev {
             // открытый LUKS смонтирован в своём разделе-потомке: первая точка из lsblk
-            let o = Command::new("lsblk").args(["-nr", "-o", "MOUNTPOINT", uri]).stdin(Stdio::null()).output();
+            let o = Command::new("lsblk").args(["-nr", "-o", "MOUNTPOINT", "--", uri]).stdin(Stdio::null()).output();
             let p = o.ok().and_then(|o| String::from_utf8_lossy(&o.stdout).lines().map(|l| l.trim().replace("\\x20", " ")).find(|l| l.starts_with('/'))).map(PathBuf::from);
             return Mounted::Ok(p);
         }
@@ -418,8 +418,8 @@ pub fn usb_phones_without_backend() -> Vec<Dev> {
 /// данных (XDG_DATA_DIRS — так и на NixOS, где gvfs в /nix/store), libexec рядом с ними, PATH,
 /// потом пути дистрибутивов (#1)
 fn phone_backends() -> bool {
-    let svc = neri_px::paths::data_dirs().iter().any(|d| d.join("dbus-1/services/org.gtk.vfs.MTPVolumeMonitor.service").exists() || d.join("../libexec/gvfsd-mtp").exists());
-    svc || neri_px::paths::find_exe("gvfsd-mtp").is_some()
+    let svc = xcyshell_px::paths::data_dirs().iter().any(|d| d.join("dbus-1/services/org.gtk.vfs.MTPVolumeMonitor.service").exists() || d.join("../libexec/gvfsd-mtp").exists());
+    svc || xcyshell_px::paths::find_exe("gvfsd-mtp").is_some()
         || ["/usr/lib/gvfsd-mtp", "/usr/libexec/gvfsd-mtp", "/usr/lib/gvfs/gvfsd-mtp", "/usr/lib/x86_64-linux-gnu/gvfs/gvfsd-mtp", "/usr/lib64/gvfs/gvfsd-mtp"].iter().any(|p| Path::new(p).exists())
 }
 

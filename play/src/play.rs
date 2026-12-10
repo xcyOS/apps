@@ -17,12 +17,12 @@ pub enum Act {
     Btn(&'static str),
 }
 
-impl neri_px::ui::Action for Act {
+impl xcyshell_px::ui::Action for Act {
     fn block() -> Self {
         Act::Block
     }
 }
-pub type Ui<'a, 'b> = neri_px::ui::Ui<'a, 'b, Act>;
+pub type Ui<'a, 'b> = xcyshell_px::ui::Ui<'a, 'b, Act>;
 
 #[derive(Clone, Debug, PartialEq)]
 pub enum Fx {
@@ -46,7 +46,7 @@ pub fn is_media(p: &Path) -> bool {
 pub fn siblings(p: &Path) -> Vec<PathBuf> {
     let dir = if p.is_dir() { p.to_path_buf() } else { p.parent().map(|d| d.to_path_buf()).unwrap_or_default() };
     let mut v: Vec<PathBuf> = std::fs::read_dir(&dir).map(|rd| rd.flatten().map(|e| e.path()).filter(|p| p.is_file() && is_media(p)).collect()).unwrap_or_default();
-    v.sort_by(|a, b| neri_px::paths::natural(&a.to_string_lossy(), &b.to_string_lossy()));
+    v.sort_by(|a, b| xcyshell_px::paths::natural(&a.to_string_lossy(), &b.to_string_lossy()));
     v
 }
 
@@ -155,11 +155,11 @@ impl P {
         if !self.title.is_empty() {
             return self.title.clone();
         }
-        self.path().and_then(|p| p.file_name()).map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "neri-play".into())
+        self.path().and_then(|p| p.file_name()).map(|s| s.to_string_lossy().to_string()).unwrap_or_else(|| "xcy-play".into())
     }
 
     pub fn win_title(&self) -> String {
-        format!("{} — neri-play", self.name())
+        format!("{} — xcy-play", self.name())
     }
 
     pub fn toast(&mut self, s: impl Into<String>) {
@@ -270,7 +270,7 @@ impl P {
             "full" => self.fx.push(Fx::Fullscreen(!self.full)),
             "folder" => {
                 if let Some(p) = self.path().cloned() {
-                    spawn(&["neri-files".into(), p.to_string_lossy().to_string()]);
+                    spawn(&["xcy-files".into(), p.to_string_lossy().to_string()]);
                 }
             }
             "start" => self.seek_frac(0.0, true),
@@ -511,7 +511,7 @@ fn bottom(ui: &mut Ui, p: &P, w: i32, h: i32) {
     if let Some((mx, my)) = p.ptr {
         if p.dur > 0.0 && (sr.inset(-4).contains(mx, my) || p.seek_drag.is_some()) {
             let kk = p.seek_drag.unwrap_or(((mx - track.x as f64) / track.w as f64).clamp(0.0, 1.0));
-            let s = neri_px::clock(kk * p.dur);
+            let s = xcyshell_px::clock(kk * p.dur);
             let tw = ui.f.width(PX, &s) + 16;
             let tx = (track.x + (track.w as f64 * kk) as i32 - tw / 2).clamp(4, w - tw - 4);
             let tr = R::new(tx, r.y - 28, tw, 22);
@@ -529,7 +529,7 @@ fn bottom(ui: &mut Ui, p: &P, w: i32, h: i32) {
         x += bs + 2;
     }
     x += 8;
-    let tm = if p.dur > 0.0 { format!("{} / {}", neri_px::clock(p.seek_drag.map(|k| k * p.dur).unwrap_or(p.pos)), neri_px::clock(p.dur)) } else { neri_px::clock(p.pos) };
+    let tm = if p.dur > 0.0 { format!("{} / {}", xcyshell_px::clock(p.seek_drag.map(|k| k * p.dur).unwrap_or(p.pos)), xcyshell_px::clock(p.dur)) } else { xcyshell_px::clock(p.pos) };
     let tw = ui.cv.text_in(ui.f, PX, R::new(x, y, 160, bs), &tm, t.text_dim);
     let left_end = x + tw + 12;
     // справа налево: весь экран, сведения, кадр, пиксели, повтор, субтитры, звук, скорость
@@ -660,9 +660,9 @@ mod t {
     #[test]
     fn natural_order() {
         let mut v = vec!["ep10.mkv", "ep2.mkv", "ep1.mkv"];
-        v.sort_by(|a, b| neri_px::paths::natural(a, b));
+        v.sort_by(|a, b| xcyshell_px::paths::natural(a, b));
         assert_eq!(v, ["ep1.mkv", "ep2.mkv", "ep10.mkv"]);
-        assert_eq!(neri_px::clock(3725.0), "1:02:05");
+        assert_eq!(xcyshell_px::clock(3725.0), "1:02:05");
     }
 }
 

@@ -120,7 +120,7 @@ const UK: &[(&str, &str)] = &[
     ("links to", "посилається на"),
     ("list", "список"),
     ("location", "розташування"),
-    ("look and language: ~/.config/neri/style.json", "вигляд і мова: ~/.config/neri/style.json"),
+    ("look and language: ~/.config/xcyshell/style.json", "вигляд і мова: ~/.config/xcyshell/style.json"),
     ("modified", "змінено"),
     ("mount", "змонтувати"),
     ("mounting {}…", "монтую {}…"),

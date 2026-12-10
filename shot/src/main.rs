@@ -1,11 +1,11 @@
-// neri-shot — скриншоты для Wayland: заморозить экран, выделить, разметить, скопировать, сохранить,
+// xcy-shot — скриншоты для Wayland: заморозить экран, выделить, разметить, скопировать, сохранить,
 // прочитать текст или QR. Работает сам по себе, на любом композиторе с layer-shell и screencopy.
 //
-//   neri-shot [area|window|screen] [--delay СЕК]
-//   neri-shot pick                     пипетка: цвет с экрана (pick.rs)
-//   neri-shot record [screen|area|stop] [--audio] [--delay СЕК]  запись экрана (повторный вызов останавливает)
-//   neri-shot ocr ФАЙЛ                 текст с картинки
-//   neri-shot shot [-o ПАПКА] [--lang en]   снимки оверлея в PNG без Wayland
+//   xcy-shot [area|window|screen] [--delay СЕК]
+//   xcy-shot pick                     пипетка: цвет с экрана (pick.rs)
+//   xcy-shot record [screen|area|stop] [--audio] [--delay СЕК]  запись экрана (повторный вызов останавливает)
+//   xcy-shot ocr ФАЙЛ                 текст с картинки
+//   xcy-shot shot [-o ПАПКА] [--lang en]   снимки оверлея в PNG без Wayland
 
 mod pick;
 mod setup;
@@ -21,21 +21,21 @@ mod winshot;
 
 use snap::Mode;
 use std::path::PathBuf;
-use neri_px::{font, gfx, icons, look, ui};
+use xcyshell_px::{font, gfx, icons, look, ui};
 
-const HELP: &str = "neri-shot [area|window|screen] [--delay SECONDS]
-neri-shot pick                    colour picker: a colour from the screen (Super+/)
-neri-shot record [screen|area|stop] [--audio] [--delay SECONDS]   (run again to stop; needs wf-recorder)
-neri-shot ocr FILE
-neri-shot install|uninstall|deps
-neri-shot shot [-o DIR] [--lang en] [--frame PNG]
+const HELP: &str = "xcy-shot [area|window|screen] [--delay SECONDS]
+xcy-shot pick                    colour picker: a colour from the screen (Super+/)
+xcy-shot record [screen|area|stop] [--audio] [--delay SECONDS]   (run again to stop; needs wf-recorder)
+xcy-shot ocr FILE
+xcy-shot install|uninstall|deps
+xcy-shot shot [-o DIR] [--lang en] [--frame PNG]
 
-settings: ~/.config/neri/shot.json, look: ~/.config/neri/style.json and style.shot.json";
+settings: ~/.config/xcyshell/shot.json, look: ~/.config/xcyshell/style.json and style.shot.json";
 
 fn main() {
-    neri_px::paths::migrate_legacy();
+    xcyshell_px::paths::migrate_legacy();
     let args: Vec<String> = std::env::args().skip(1).collect();
-    if let Some(c) = neri_px::install::dispatch(&setup::SPEC, &args) {
+    if let Some(c) = xcyshell_px::install::dispatch(&setup::SPEC, &args) {
         std::process::exit(c);
     }
     let mut mode = Mode::Area;
@@ -43,7 +43,7 @@ fn main() {
     let mut it = args.iter();
     while let Some(a) = it.next() {
         match a.as_str() {
-            "--version" => return println!("neri-shot {}", env!("CARGO_PKG_VERSION")),
+            "--version" => return println!("xcy-shot {}", env!("CARGO_PKG_VERSION")),
             "-h" | "--help" => return println!("{HELP}"),
             "shot" => std::process::exit(shot(&args[1..])),
             "record" => {
@@ -60,7 +60,7 @@ fn main() {
             "screen" => mode = Mode::Screen,
             "--delay" => delay = it.next().and_then(|d| d.parse().ok()).unwrap_or(0),
             other => {
-                eprintln!("neri-shot: unknown argument: {other}\n{HELP}");
+                eprintln!("xcy-shot: unknown argument: {other}\n{HELP}");
                 std::process::exit(2);
             }
         }
@@ -86,7 +86,7 @@ fn take_lock() -> Option<Option<std::fs::File>> {
     use std::io::{Read, Seek, Write};
     use std::os::unix::io::AsRawFd;
     let Some(dir) = std::env::var_os("XDG_RUNTIME_DIR") else { return Some(None) };
-    let Ok(mut f) = std::fs::OpenOptions::new().create(true).truncate(false).read(true).write(true).open(PathBuf::from(dir).join("neri-shot.lock")) else { return Some(None) };
+    let Ok(mut f) = std::fs::OpenOptions::new().create(true).truncate(false).read(true).write(true).open(PathBuf::from(dir).join("xcy-shot.lock")) else { return Some(None) };
     // SAFETY: flock на своём открытом файле; снимается при закрытии
     if unsafe { libc::flock(f.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
         let mut s = String::new();
@@ -127,9 +127,9 @@ fn shot(args: &[String]) -> i32 {
     }
     i18n::set(&look.lang);
     // русская надпись без перевода — ошибка на любом языке, кроме русского; `--fit`: надписи, которым тесно
-    let audit = !matches!(neri_px::i18n::normalize(&lang), "ru" | "");
+    let audit = !matches!(xcyshell_px::i18n::normalize(&lang), "ru" | "");
     i18n::audit(audit);
-    neri_px::gfx::watch_text(args.iter().any(|a| a == "--fit"));
+    xcyshell_px::gfx::watch_text(args.iter().any(|a| a == "--fit"));
     let _ = std::fs::create_dir_all(&out);
     let mut fonts = font::Fonts::with(look.font("shot"));
     let mut ic = icons::Icons::new("");
@@ -151,7 +151,7 @@ fn shot(args: &[String]) -> i32 {
             bad += 1;
         }
         println!("{}", f.display());
-        for p in neri_px::gfx::fit_report() {
+        for p in xcyshell_px::gfx::fit_report() {
             println!("  layout [{name}]: {p}");
             bad += 1;
         }

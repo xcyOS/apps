@@ -54,6 +54,7 @@ struct RawEndFile {
     error: c_int,
 }
 
+// JUSTIFICATION: client.h and render.h declare both mpv_set_wakeup_callback and mpv_render_context_set_update_callback with the same void (*cb)(void *d)
 type Cb = unsafe extern "C" fn(*mut c_void);
 
 /// функции libmpv, найденные по имени

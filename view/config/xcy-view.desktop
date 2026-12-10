@@ -1,18 +1,18 @@
 [Desktop Entry]
 Type=Application
-Name=Neri Images
-Name[pt_BR]=Neri Imagens
-Name[ru]=Neri Картинки
+Name=xcy Images
+Name[pt_BR]=xcy Imagens
+Name[ru]=xcy Картинки
 GenericName=Image Viewer
 GenericName[pt_BR]=Visualizador de imagens
 GenericName[ru]=Просмотр изображений
-Comment=Fast pixel-art image viewer and quick editor of the Neri shell
-Comment[pt_BR]=Visualizador e editor rápido de imagens em pixel art do Neri
-Comment[ru]=Быстрый пиксельный просмотрщик и правка картинок шелла Neri
-Exec=neri-view %F
-Icon=neri-view
+Comment=Fast pixel-art image viewer and quick editor of the xcyOS desktop
+Comment[pt_BR]=Visualizador e editor rápido de imagens em pixel art do xcyshell
+Comment[ru]=Быстрый пиксельный просмотрщик и правка картинок шелла xcyshell
+Exec=xcy-view %F
+Icon=xcy-view
 Terminal=false
 MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/x-icon;image/vnd.microsoft.icon;image/x-tga;image/x-portable-pixmap;image/x-portable-graymap;image/x-portable-bitmap;image/x-portable-anymap;
 Categories=Graphics;Viewer;2DGraphics;RasterGraphics;
 Keywords=photo;picture;gallery;gwenview;
-StartupWMClass=neri-view
+StartupWMClass=xcy-view

@@ -1,0 +1,14 @@
+xcyOS-apps
+Copyright (c) 2026 xCy and the xcyOS contributors
+
+This repository merges, with their git history, four MIT-licensed projects:
+  neri-files, neri-view, neri-play, neri-shot
+    Copyright (c) 2026 Hamza Akram and the neri contributors
+    https://github.com/HamzaAkramv15/neri
+  which are built on yami-files, yami-view, yami-play, yami-shot
+    Copyright (c) 2026 Trendorin and the yami contributors
+    https://github.com/Trendorin/yami
+
+Changes in this fork: renamed to xcy-files/-view/-play/-shot, one Cargo workspace, the shared
+renderer taken from xcyshell (xcyshell-px), config under ~/.config/xcyshell, desktop entries and
+portal renamed, upstream CI removed (xcyOS builds and tests locally).

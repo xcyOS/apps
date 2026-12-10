@@ -63,10 +63,10 @@ pub enum Act {
     Dim,
 }
 
-impl neri_px::ui::Action for Act {
+impl xcyshell_px::ui::Action for Act {
     fn block() -> Self {
         Act::Block
     }
 }
 
-pub type Ui<'a, 'b> = neri_px::ui::Ui<'a, 'b, Act>;
+pub type Ui<'a, 'b> = xcyshell_px::ui::Ui<'a, 'b, Act>;

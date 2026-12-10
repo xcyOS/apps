@@ -45,7 +45,7 @@ impl Key {
     }
 }
 
-/// правка однострочного поля; true — клавиша поглощена. Правка одна на все программы Neri: neri_px::ui::Field::key
+/// правка однострочного поля; true — клавиша поглощена. Правка одна на все программы xcyshell: xcyshell_px::ui::Field::key
 /// (Ctrl+A/C/X/V, слова, выделение Shift, отмена; по положению клавиши, так что и в русской раскладке); здесь остался
 /// только Ctrl+U — стереть всё, как в терминале
 pub fn edit(f: &mut Field, k: &Key) -> bool {
@@ -53,8 +53,8 @@ pub fn edit(f: &mut Field, k: &Key) -> bool {
         f.clear();
         return true;
     }
-    let key = neri_px::ui::KeyIn { sym: k.sym.raw(), code: k.raw, text: k.utf8.as_deref(), ctrl: k.ctrl, shift: k.shift, alt: k.alt };
-    f.key(&key) != neri_px::ui::Edited::No
+    let key = xcyshell_px::ui::KeyIn { sym: k.sym.raw(), code: k.raw, text: k.utf8.as_deref(), ctrl: k.ctrl, shift: k.shift, alt: k.alt };
+    f.key(&key) != xcyshell_px::ui::Edited::No
 }
 
 fn expand(s: &str) -> PathBuf {
@@ -222,11 +222,11 @@ impl Fm {
                     self.activate(i);
                 }
             }
-            // Quick Look: Space on a picture opens it in neri-view (arrows there go through the folder's pictures); other files do nothing
+            // Quick Look: Space on a picture opens it in xcy-view (arrows there go through the folder's pictures); other files do nothing
             Keysym::space if !c && !a && self.pick.is_none() && !self.v().trash => {
                 if let Some(e) = self.v().cur.and_then(|i| self.v().item(i).cloned()) {
                     if !e.dir && crate::mime::kind(e.mime) == crate::mime::Kind::Image {
-                        crate::fm::spawn(&["neri-view".to_string(), e.path.to_string_lossy().into_owned()], e.path.parent());
+                        crate::fm::spawn(&["xcy-view".to_string(), e.path.to_string_lossy().into_owned()], e.path.parent());
                     }
                 }
             }
