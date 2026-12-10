@@ -1,6 +1,6 @@
 # xcy-shot
 
-Screenshots, marks, colour picker, text and QR from the screen. Part of [xcyOS-apps](../README.md), the app set of the xcyOS desktop
+Screenshots, marks, colour picker, text and QR from the screen. Part of [xcyOS apps](../README.md), the app set of the xcyOS desktop
 (xcywm + xcyshell). It works on any Wayland compositor, xcyshell not required.
 
 | neutral look (`plain`) | pixel look (`xcyshell`) |

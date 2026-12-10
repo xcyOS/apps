@@ -1,4 +1,4 @@
-# xcyOS-apps
+# xcyOS apps
 
 The apps of the xcyOS desktop (xcywm + xcyshell): small Wayland programs with their own pixel
 renderer, no toolkit, a few megabytes each. They follow the xcyshell look and language
@@ -11,12 +11,12 @@ renderer, no toolkit, a few megabytes each. They follow the xcyshell look and la
 | [xcy-play](play/README.md) | video and music player on libmpv |
 | [xcy-shot](shot/README.md) | screenshots, marks, colour picker, OCR and QR |
 
-The login screen lives in its own repository, [xcyOS-login](https://github.com/xcycx/xcyOS-login).
+The login screen lives in its own repository, [xcyOS login](https://github.com/xcyOS/login).
 
 ## Build
 
 One Cargo workspace. The shared renderer is `xcyshell-px`, taken from
-[xcyshell](https://github.com/xcycx/xcyshell) at a pinned commit.
+[xcyshell](https://github.com/xcyOS/xcyshell) at a pinned commit.
 
 ```sh
 cargo build --release          # all four
@@ -28,7 +28,7 @@ update themselves.
 
 ## Credits
 
-xcyOS-apps is a fork of the neri apps by Hamza Akram
+xcyOS apps is a fork of the neri apps by Hamza Akram
 ([neri-files](https://github.com/HamzaAkramv15/neri-files),
 [neri-view](https://github.com/HamzaAkramv15/neri-view),
 [neri-play](https://github.com/HamzaAkramv15/neri-play),

@@ -1,6 +1,6 @@
 # xcy-play
 
-Video and music player on libmpv. Part of [xcyOS-apps](../README.md), the app set of the xcyOS desktop
+Video and music player on libmpv. Part of [xcyOS apps](../README.md), the app set of the xcyOS desktop
 (xcywm + xcyshell). It works on any Wayland compositor, xcyshell not required.
 
 | neutral look (`plain`) | pixel look (`xcyshell`) |
