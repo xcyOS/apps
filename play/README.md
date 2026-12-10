@@ -3,10 +3,6 @@
 Video and music player on libmpv. Part of [xcyOS apps](../README.md), the app set of the xcyOS desktop
 (xcywm + xcyshell). It works on any Wayland compositor, xcyshell not required.
 
-| neutral look (`plain`) | pixel look (`xcyshell`) |
-|---|---|
-| ![xcy-play in the neutral look](../assets/play/plain.png) | ![xcy-play in the pixel look](../assets/play/pixel.png) |
-
 ## What it does
 
 - Plays a file, a folder (as a playlist in natural name order) or a URL; music gets its cover.

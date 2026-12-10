@@ -3,10 +3,6 @@
 File manager for Wayland and the file dialog of every app. Part of [xcyOS apps](../README.md), the app set of the xcyOS desktop
 (xcywm + xcyshell). It works on any Wayland compositor, xcyshell not required.
 
-| neutral look (`plain`) | pixel look (`xcyshell`) |
-|---|---|
-| ![xcy-files in the neutral look](../assets/files/plain.png) | ![xcy-files in the pixel look](../assets/files/pixel.png) |
-
 ## What it does
 
 - Tabs and two panes side by side, a grid with thumbnails or a list, natural name order, undo.

@@ -3,10 +3,6 @@
 Image viewer and quick editor. Part of [xcyOS apps](../README.md), the app set of the xcyOS desktop
 (xcywm + xcyshell). It works on any Wayland compositor, xcyshell not required.
 
-| neutral look (`plain`) | pixel look (`xcyshell`) |
-|---|---|
-| ![xcy-view in the neutral look](../assets/view/plain.png) | ![xcy-view in the pixel look](../assets/view/pixel.png) |
-
 ## What it does
 
 - PNG, JPEG, GIF and WebP (animated too), BMP, ICO, TGA, PNM; the neighbours decode ahead.

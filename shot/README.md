@@ -3,10 +3,6 @@
 Screenshots, marks, colour picker, text and QR from the screen. Part of [xcyOS apps](../README.md), the app set of the xcyOS desktop
 (xcywm + xcyshell). It works on any Wayland compositor, xcyshell not required.
 
-| neutral look (`plain`) | pixel look (`xcyshell`) |
-|---|---|
-| ![xcy-shot in the neutral look](../assets/shot/plain.png) | ![xcy-shot in the pixel look](../assets/shot/pixel.png) |
-
 ## What it does
 
 - An area (with the overlay), the focused window (on niri, taken by niri itself, rounded corners and all) or a whole screen (instant, no overlay), on every monitor at once, HiDPI and fractional
