@@ -120,7 +120,7 @@ const DE: &[(&str, &str)] = &[
     ("links to", "verweist auf"),
     ("list", "Liste"),
     ("location", "Ort"),
-    ("look and language: ~/.config/xcyshell/style.json", "Aussehen und Sprache: ~/.config/xcyshell/style.json"),
+    ("look and language: ~/.config/yarro/style.json", "Aussehen und Sprache: ~/.config/yarro/style.json"),
     ("modified", "geändert"),
     ("mount", "einhängen"),
     ("mounting {}…", "hänge {} ein…"),

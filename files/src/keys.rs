@@ -45,7 +45,7 @@ impl Key {
     }
 }
 
-/// правка однострочного поля; true — клавиша поглощена. Правка одна на все программы xcyshell: xcyshell_px::ui::Field::key
+/// правка однострочного поля; true — клавиша поглощена. Правка одна на все программы yarro: yarro_px::ui::Field::key
 /// (Ctrl+A/C/X/V, слова, выделение Shift, отмена; по положению клавиши, так что и в русской раскладке); здесь остался
 /// только Ctrl+U — стереть всё, как в терминале
 pub fn edit(f: &mut Field, k: &Key) -> bool {
@@ -53,8 +53,8 @@ pub fn edit(f: &mut Field, k: &Key) -> bool {
         f.clear();
         return true;
     }
-    let key = xcyshell_px::ui::KeyIn { sym: k.sym.raw(), code: k.raw, text: k.utf8.as_deref(), ctrl: k.ctrl, shift: k.shift, alt: k.alt };
-    f.key(&key) != xcyshell_px::ui::Edited::No
+    let key = yarro_px::ui::KeyIn { sym: k.sym.raw(), code: k.raw, text: k.utf8.as_deref(), ctrl: k.ctrl, shift: k.shift, alt: k.alt };
+    f.key(&key) != yarro_px::ui::Edited::No
 }
 
 fn expand(s: &str) -> PathBuf {

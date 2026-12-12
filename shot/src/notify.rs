@@ -1,4 +1,4 @@
-// Разговор с остальной системой: уведомления по стандарту freedesktop (любой сервер: шелл xcyshell, mako,
+// Разговор с остальной системой: уведомления по стандарту freedesktop (любой сервер: шелл yarro, mako,
 // dunst…) и окно «сохранить как» (xcy-files, иначе zenity).
 
 use std::collections::HashMap;
@@ -6,8 +6,8 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::mpsc;
 use std::time::Duration;
-use xcyshell_px::gfx::Img;
-use xcyshell_px::paths::find_exe;
+use yarro_px::gfx::Img;
+use yarro_px::paths::find_exe;
 use zbus::blocking::{Connection, Proxy};
 use zbus::zvariant::{StructureBuilder, Value};
 

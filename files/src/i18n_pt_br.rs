@@ -34,7 +34,7 @@ const PT_BR: &[(&str, &str)] = &[
     ("clipboard is empty", "a área de transferência está vazia"),
     ("close", "fechar"),
     ("code", "código"),
-    ("look and language: ~/.config/xcyshell/style.json", "aparência e idioma: ~/.config/xcyshell/style.json"),
+    ("look and language: ~/.config/yarro/style.json", "aparência e idioma: ~/.config/yarro/style.json"),
     ("compress", "compactar"),
     ("compressing", "compactando"),
     ("connect anyway", "conectar mesmo assim"),

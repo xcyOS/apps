@@ -1,6 +1,6 @@
-// Что ставит `xcy-play install`: файлы, вшитые в бинарь, и вопросы к человеку (xcyshell_px::install).
+// Что ставит `xcy-play install`: файлы, вшитые в бинарь, и вопросы к человеку (yarro_px::install).
 
-use xcyshell_px::install::{Asset, Choice, Spec};
+use yarro_px::install::{Asset, Choice, Spec};
 
 pub const SPEC: Spec = Spec {
     name: "xcy-play",

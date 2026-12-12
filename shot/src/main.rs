@@ -21,7 +21,7 @@ mod winshot;
 
 use snap::Mode;
 use std::path::PathBuf;
-use xcyshell_px::{font, gfx, icons, look, ui};
+use yarro_px::{font, gfx, icons, look, ui};
 
 const HELP: &str = "xcy-shot [area|window|screen] [--delay SECONDS]
 xcy-shot pick                    colour picker: a colour from the screen (Super+/)
@@ -30,12 +30,12 @@ xcy-shot ocr FILE
 xcy-shot install|uninstall|deps
 xcy-shot shot [-o DIR] [--lang en] [--frame PNG]
 
-settings: ~/.config/xcyshell/shot.json, look: ~/.config/xcyshell/style.json and style.shot.json";
+settings: ~/.config/yarro/shot.json, look: ~/.config/yarro/style.json and style.shot.json";
 
 fn main() {
-    xcyshell_px::paths::migrate_legacy();
+    yarro_px::paths::migrate_legacy();
     let args: Vec<String> = std::env::args().skip(1).collect();
-    if let Some(c) = xcyshell_px::install::dispatch(&setup::SPEC, &args) {
+    if let Some(c) = yarro_px::install::dispatch(&setup::SPEC, &args) {
         std::process::exit(c);
     }
     let mut mode = Mode::Area;
@@ -127,9 +127,9 @@ fn shot(args: &[String]) -> i32 {
     }
     i18n::set(&look.lang);
     // русская надпись без перевода — ошибка на любом языке, кроме русского; `--fit`: надписи, которым тесно
-    let audit = !matches!(xcyshell_px::i18n::normalize(&lang), "ru" | "");
+    let audit = !matches!(yarro_px::i18n::normalize(&lang), "ru" | "");
     i18n::audit(audit);
-    xcyshell_px::gfx::watch_text(args.iter().any(|a| a == "--fit"));
+    yarro_px::gfx::watch_text(args.iter().any(|a| a == "--fit"));
     let _ = std::fs::create_dir_all(&out);
     let mut fonts = font::Fonts::with(look.font("shot"));
     let mut ic = icons::Icons::new("");
@@ -151,7 +151,7 @@ fn shot(args: &[String]) -> i32 {
             bad += 1;
         }
         println!("{}", f.display());
-        for p in xcyshell_px::gfx::fit_report() {
+        for p in yarro_px::gfx::fit_report() {
             println!("  layout [{name}]: {p}");
             bad += 1;
         }

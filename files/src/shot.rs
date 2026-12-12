@@ -1,5 +1,5 @@
 // Снимки окна файлов без Wayland: собирает папку-образец во временном каталоге (по файлу
-// каждого типа, папки, картинка) и рисует нужное состояние в PNG. Как `xcyshelld shot`.
+// каждого типа, папки, картинка) и рисует нужное состояние в PNG. Как `yarrod shot`.
 //
 //   xcy-files shot [ЦЕЛЬ…] [--lang ru|en] [-o ПАПКА]
 
@@ -25,7 +25,7 @@ fn fixture(root: &Path) {
     for d in ["проекты", "фото с моря", "Downloads", "музыка", ".config"] { // i18n-ok
         let _ = std::fs::create_dir_all(root.join(d));
     }
-    mk("README.md", b"# xcyshell\n\nPixel-art rice for niri.\n\n- shell\n- files\n- portal\n");
+    mk("README.md", b"# yarro\n\nPixel-art rice for niri.\n\n- shell\n- files\n- portal\n");
     mk("main.rs", b"fn main() {\n    println!(\"hi\");\n}\n");
     mk("notes.txt", "купить хлеба\nпочинить niri\n".as_bytes()); // i18n-ok
     mk("report-2026.pdf", b"%PDF-1.4\n");
@@ -85,9 +85,9 @@ pub fn run(args: &[String]) -> i32 {
     look.animations = false;
     crate::i18n::set(&look.lang);
     // русская надпись без перевода — ошибка на любом языке, кроме русского; `--fit`: надписи, которым тесно
-    let audit = !matches!(xcyshell_px::i18n::normalize(&lang), "ru" | "");
+    let audit = !matches!(yarro_px::i18n::normalize(&lang), "ru" | "");
     crate::i18n::audit(audit);
-    xcyshell_px::gfx::watch_text(args.iter().any(|a| a == "--fit"));
+    yarro_px::gfx::watch_text(args.iter().any(|a| a == "--fit"));
     let root = std::env::temp_dir().join(format!("xcy-files-shot-{}", std::process::id()));
     fixture(&root);
     let _ = std::fs::create_dir_all(&out);
@@ -276,7 +276,7 @@ pub fn run(args: &[String]) -> i32 {
         for _ in 0..2 {
             let mut ui = Ui { cv: Canvas::new(&mut buf, w, h), f: &mut fonts, ic: &mut icons, t: look.theme, zones: vec![], ptr: None, down: false, anim: false, blink: true, tr: crate::i18n::tr };
             // shot --fit смотрит только последний проход
-            let _ = xcyshell_px::gfx::take_text();
+            let _ = yarro_px::gfx::take_text();
             crate::draw::draw(&mut ui, &fm, w, h);
         }
         // миниатюры — синхронно, чтобы попали в снимок
@@ -288,14 +288,14 @@ pub fn run(args: &[String]) -> i32 {
             }
             let mut ui = Ui { cv: Canvas::new(&mut buf, w, h), f: &mut fonts, ic: &mut icons, t: look.theme, zones: vec![], ptr: None, down: false, anim: false, blink: true, tr: crate::i18n::tr };
             // shot --fit смотрит только последний проход
-            let _ = xcyshell_px::gfx::take_text();
+            let _ = yarro_px::gfx::take_text();
             crate::draw::draw(&mut ui, &fm, w, h);
         }
         let path = out.join(format!("{t}.png"));
         save_png(&buf, w, h, &path);
         println!("{}", path.display());
         // a-very-long-file-name… в образцовой папке и сделано, чтобы сокращаться
-        for p in xcyshell_px::gfx::fit_report().into_iter().filter(|p| !p.contains("a-very-long-file-name")) {
+        for p in yarro_px::gfx::fit_report().into_iter().filter(|p| !p.contains("a-very-long-file-name")) {
             println!("  layout [{t}]: {p}");
             bad = 1;
         }

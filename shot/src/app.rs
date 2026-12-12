@@ -34,11 +34,11 @@ use wayland_client::{
     Connection, QueueHandle,
 };
 use wayland_protocols::wp::cursor_shape::v1::client::wp_cursor_shape_device_v1::{Shape, WpCursorShapeDeviceV1};
-use xcyshell_px::font::Fonts;
-use xcyshell_px::gfx::{Canvas, Img};
-use xcyshell_px::icons::Icons;
-use xcyshell_px::look::Look;
-use xcyshell_px::ui::{Cur, Zone};
+use yarro_px::font::Fonts;
+use yarro_px::gfx::{Canvas, Img};
+use yarro_px::icons::Icons;
+use yarro_px::look::Look;
+use yarro_px::ui::{Cur, Zone};
 
 pub enum Msg {
     SnapText(bool, Option<String>),
@@ -91,7 +91,7 @@ pub struct App {
     pub snap: Option<Snap>,
     pub tx: Sender<Msg>,
     /// the controls of the last frame that had any (the toolbar is on one output only) and which output that was
-    reader: xcyshell_px::a11y_bridge::Reader,
+    reader: yarro_px::a11y_bridge::Reader,
     a11y_surf: usize,
     t0: Instant,
     /// нитей в работе: пока они идут, процесс жив, даже когда оверлей уже закрыт
@@ -184,7 +184,7 @@ pub fn run(mode: Mode, delay: u32, look: Look, cfg: crate::cfg::Cfg, lock: Optio
         std::thread::sleep(Duration::from_millis(60));
     }
     let names = app.output_names();
-    let imgs: HashMap<String, Img> = names.iter().filter_map(|o| xcyshell_px::gfx::grab_output(o).map(|i| (o.clone(), i))).collect();
+    let imgs: HashMap<String, Img> = names.iter().filter_map(|o| yarro_px::gfx::grab_output(o).map(|i| (o.clone(), i))).collect();
     app.on_snap_ready(imgs, snap::niri_windows(), mode);
     loop {
         if ev.dispatch(Some(Duration::from_secs(1)), &mut app).is_err() {
@@ -241,7 +241,7 @@ impl App {
         let surface = self.compositor.create_surface(&self.qh);
         let id = self.next_id;
         self.next_id += 1;
-        let layer = self.layer_shell.create_layer_surface(&self.qh, surface, Layer::Overlay, Some("xcyshell-screenshot"), Some(&o));
+        let layer = self.layer_shell.create_layer_surface(&self.qh, surface, Layer::Overlay, Some("yarro-screenshot"), Some(&o));
         layer.set_anchor(Anchor::TOP | Anchor::BOTTOM | Anchor::LEFT | Anchor::RIGHT);
         layer.set_exclusive_zone(-1);
         layer.set_keyboard_interactivity(if keyboard { KeyboardInteractivity::Exclusive } else { KeyboardInteractivity::None });
@@ -289,7 +289,7 @@ impl App {
             Mode::Screen => "screen",
             Mode::Pick => "pick",
         };
-        let _ = std::process::Command::new(xcyshell_px::paths::self_exe()).args([m, "--delay", &d.to_string()]).spawn();
+        let _ = std::process::Command::new(yarro_px::paths::self_exe()).args([m, "--delay", &d.to_string()]).spawn();
     }
 
     fn on_msg(&mut self, m: Msg) {
@@ -299,7 +299,7 @@ impl App {
             Msg::Finished => self.pending = self.pending.saturating_sub(1),
             // a press from the screen reader is a click on the control under the centre of that node (on the output that drew it)
             Msg::A11y(k, press) => {
-                let act = self.surfs.get(self.a11y_surf).zip(self.reader.node(k)).and_then(|(s, n)| xcyshell_px::a11y::zone_for(&s.zones, n)).map(|z| z.act.clone());
+                let act = self.surfs.get(self.a11y_surf).zip(self.reader.node(k)).and_then(|(s, n)| yarro_px::a11y::zone_for(&s.zones, n)).map(|z| z.act.clone());
                 if let (true, Some(Act::Btn(b))) = (press, act) {
                     self.snap_btn(b);
                     self.dirty();
@@ -355,7 +355,7 @@ impl App {
         let ptr = self.ptr.filter(|p| p.0 == s.id).map(|p| (p.1, p.2));
         let down = self.press.as_ref().is_some_and(|p| p.0 == s.id);
         {
-            let mut ui: Ui = xcyshell_px::ui::Ui { cv: Canvas::new(buf, w, h), f: &mut self.fonts, ic: &mut self.icons, t: self.look.theme, zones: vec![], ptr, down, anim: false, blink: false, tr: crate::i18n::tr };
+            let mut ui: Ui = yarro_px::ui::Ui { cv: Canvas::new(buf, w, h), f: &mut self.fonts, ic: &mut self.icons, t: self.look.theme, zones: vec![], ptr, down, anim: false, blink: false, tr: crate::i18n::tr };
             self.reader.begin();
             draw::draw(&mut ui, sn, self.cfg.loupe, self.t0, &s.name, w, h);
             s.zones = std::mem::take(&mut ui.zones);

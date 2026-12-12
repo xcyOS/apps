@@ -1,6 +1,6 @@
-// Что ставит `xcy-shot install`: файлы, вшитые в бинарь, и вопросы к человеку (xcyshell_px::install).
+// Что ставит `xcy-shot install`: файлы, вшитые в бинарь, и вопросы к человеку (yarro_px::install).
 
-use xcyshell_px::install::Spec;
+use yarro_px::install::Spec;
 
 pub const SPEC: Spec = Spec {
     name: "xcy-shot",

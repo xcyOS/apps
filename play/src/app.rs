@@ -51,8 +51,8 @@ enum Drag {
 struct A11yReq(usize, bool);
 
 pub struct App {
-    /// the controls of the last frame for the screen reader (xcyshell_px::a11y_bridge)
-    reader: xcyshell_px::a11y_bridge::Reader,
+    /// the controls of the last frame for the screen reader (yarro_px::a11y_bridge)
+    reader: yarro_px::a11y_bridge::Reader,
     a11y_tx: calloop::channel::Sender<A11yReq>,
     conn: Connection,
     qh: QueueHandle<App>,
@@ -85,10 +85,10 @@ pub struct App {
     /// холст интерфейса (HiDPI) весь прозрачный: чистить перед кадром не нужно
     scratch_clean: bool,
     frame_pending: bool,
-    wheel_v: xcyshell_px::wheel::Steps,
-    wheel_h: xcyshell_px::wheel::Steps,
+    wheel_v: yarro_px::wheel::Steps,
+    wheel_h: yarro_px::wheel::Steps,
     anim: bool,
-    zones: Vec<xcyshell_px::ui::Zone<Act>>,
+    zones: Vec<yarro_px::ui::Zone<Act>>,
     fonts: Fonts,
     icons: Icons,
     p: P,
@@ -119,7 +119,7 @@ pub fn run(mut p: P) -> i32 {
         .insert_source(a11y_rx, |e, _, app: &mut App| {
             if let calloop::channel::Event::Msg(A11yReq(i, true)) = e {
                 // a press from the screen reader is a click on the control under the centre of that node
-                let act = app.reader.node(i).and_then(|n| xcyshell_px::a11y::zone_for(&app.zones, n)).map(|z| z.act.clone());
+                let act = app.reader.node(i).and_then(|n| yarro_px::a11y::zone_for(&app.zones, n)).map(|z| z.act.clone());
                 if let Some(Act::Btn(b)) = act {
                     app.p.btn(b);
                     app.effects();
@@ -412,7 +412,7 @@ impl App {
     fn draw(&mut self) {
         self.dirty = false;
         let (w, h) = (self.p.w, self.p.h);
-        let (pw, ph) = if self.hidpi.is_none() || self.scale == 1.0 { (w, h) } else { xcyshell_px::gfx::phys(w, h, self.scale) };
+        let (pw, ph) = if self.hidpi.is_none() || self.scale == 1.0 { (w, h) } else { yarro_px::gfx::phys(w, h, self.scale) };
         let up = (pw, ph) != (w, h);
         let need = (pw * ph * 4) as usize;
         if self.pool.as_ref().map(|p| p.len() < need).unwrap_or(true) {
@@ -432,9 +432,9 @@ impl App {
             let t = &self.p.look.theme;
             let c = if t.light { t.text.0 } else { t.bg.0 } | 0xff00_0000;
             let mut cv = Canvas::new(out, pw, ph);
-            for r in [xcyshell_px::gfx::R::new(0, 0, pw, mt), xcyshell_px::gfx::R::new(0, ph - mb, pw, mb), xcyshell_px::gfx::R::new(0, mt, ml, ph - mt - mb), xcyshell_px::gfx::R::new(pw - mr, mt, mr, ph - mt - mb)] {
+            for r in [yarro_px::gfx::R::new(0, 0, pw, mt), yarro_px::gfx::R::new(0, ph - mb, pw, mb), yarro_px::gfx::R::new(0, mt, ml, ph - mt - mb), yarro_px::gfx::R::new(pw - mr, mt, mr, ph - mt - mb)] {
                 if !r.empty() {
-                    cv.set(r, xcyshell_px::gfx::C(c));
+                    cv.set(r, yarro_px::gfx::C(c));
                 }
             }
         }
@@ -471,9 +471,9 @@ impl App {
             // SAFETY: тот же буфер пула; прошлая ссылка `out` больше не используется
             let out = unsafe { std::slice::from_raw_parts_mut(out_ptr, out_len) };
             if !video {
-                xcyshell_px::gfx::upscale(&scratch, w, h, out, pw, ph);
+                yarro_px::gfx::upscale(&scratch, w, h, out, pw, ph);
             } else if drew {
-                xcyshell_px::gfx::overlay_up(&scratch, w, h, out, pw, ph);
+                yarro_px::gfx::overlay_up(&scratch, w, h, out, pw, ph);
             }
             // поверх видео пусто — кадр mpv уже в буфере, проходить по нему незачем
             self.scratch_clean = !drew;
@@ -493,7 +493,7 @@ impl App {
         surf.commit();
     }
 
-    fn zone_at(&self, x: f64, y: f64) -> Option<xcyshell_px::ui::Zone<Act>> {
+    fn zone_at(&self, x: f64, y: f64) -> Option<yarro_px::ui::Zone<Act>> {
         self.zones.iter().rev().find(|z| z.r.contains(x, y)).cloned()
     }
 
@@ -676,7 +676,7 @@ impl App {
             }
             PointerEventKind::Axis { vertical, horizontal, .. } => {
                 // щелчок колеса — шаг; тачпад копится в целые шаги, а не меняет громкость и перематывает на каждый свой сдвиг
-                let step = |a: &smithay_client_toolkit::seat::pointer::AxisScroll, acc: &mut xcyshell_px::wheel::Steps| match xcyshell_px::wheel::scroll_of(a.discrete, a.value120, a.absolute) {
+                let step = |a: &smithay_client_toolkit::seat::pointer::AxisScroll, acc: &mut yarro_px::wheel::Steps| match yarro_px::wheel::scroll_of(a.discrete, a.value120, a.absolute) {
                     Some(s) => acc.feed(s) as f64,
                     None => 0.0,
                 };

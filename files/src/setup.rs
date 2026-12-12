@@ -1,6 +1,6 @@
-// Что ставит `xcy-files install`: файлы, вшитые в бинарь, и вопросы к человеку (xcyshell_px::install).
+// Что ставит `xcy-files install`: файлы, вшитые в бинарь, и вопросы к человеку (yarro_px::install).
 
-use xcyshell_px::install::{Asset, Choice, Spec};
+use yarro_px::install::{Asset, Choice, Spec};
 
 pub const SPEC: Spec = Spec {
     name: "xcy-files",
@@ -22,7 +22,7 @@ pub const SPEC: Spec = Spec {
                 Asset { path: "dbus-1/services/org.freedesktop.impl.portal.desktop.xcyfiles.service", body: include_str!("../config/org.freedesktop.impl.portal.desktop.xcyfiles.service") },
             ],
             default_app: false,
-            note: Some(["Осталось добавить в portals.conf: org.freedesktop.impl.portal.FileChooser=xcyshell;gtk;", "Now add to portals.conf: org.freedesktop.impl.portal.FileChooser=xcyshell;gtk;", "Agora adicione ao portals.conf: org.freedesktop.impl.portal.FileChooser=xcyshell;gtk;"]), // i18n-ok
+            note: Some(["Осталось добавить в portals.conf: org.freedesktop.impl.portal.FileChooser=yarro;gtk;", "Now add to portals.conf: org.freedesktop.impl.portal.FileChooser=yarro;gtk;", "Agora adicione ao portals.conf: org.freedesktop.impl.portal.FileChooser=yarro;gtk;"]), // i18n-ok
         },
         Choice {
             ask: ["Показывать файлы в папке через xcy-files для всех программ?", "Use xcy-files for «show in folder» in every app?", "Usar o xcy-files para «mostrar na pasta» em todos os apps?"], // i18n-ok

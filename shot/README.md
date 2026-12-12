@@ -1,7 +1,7 @@
 # xcy-shot
 
 Screenshots, marks, colour picker, text and QR from the screen. Part of [xcyOS apps](../README.md), the app set of the xcyOS desktop
-(xcywm + xcyshell). It works on any Wayland compositor, xcyshell not required.
+(syndr + yarro). It works on any Wayland compositor, yarro not required.
 
 ## What it does
 

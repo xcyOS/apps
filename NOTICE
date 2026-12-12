@@ -10,5 +10,5 @@ This repository merges, with their git history, four MIT-licensed projects:
     https://github.com/Trendorin/yami
 
 Changes in this fork: renamed to xcy-files/-view/-play/-shot, one Cargo workspace, the shared
-renderer taken from xcyshell (xcyshell-px), config under ~/.config/xcyshell, desktop entries and
+renderer taken from yarro (yarro-px), config under ~/.config/yarro, desktop entries and
 portal renamed, upstream CI removed (xcyOS builds and tests locally).

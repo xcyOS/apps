@@ -1,4 +1,4 @@
-// xcy-view — просмотрщик картинок шелла xcyshell: мгновенно открывается, листает папку, честные
+// xcy-view — просмотрщик картинок шелла yarro: мгновенно открывается, листает папку, честные
 // пиксели при увеличении, поворот/отражение/кадрирование, сохранение через диалог xcy-files.
 //
 //   xcy-view [ФАЙЛ|ПАПКА…]
@@ -10,14 +10,14 @@ mod i18n;
 mod pic;
 mod view;
 
-pub use xcyshell_px::{font, gfx, icons, look, paths, theme, ui};
+pub use yarro_px::{font, gfx, icons, look, paths, theme, ui};
 
 use std::path::PathBuf;
 
 fn main() {
-    xcyshell_px::paths::migrate_legacy();
+    yarro_px::paths::migrate_legacy();
     let args: Vec<String> = std::env::args().skip(1).collect();
-    if let Some(c) = xcyshell_px::install::dispatch(&setup::SPEC, &args) {
+    if let Some(c) = yarro_px::install::dispatch(&setup::SPEC, &args) {
         std::process::exit(c);
     }
     match args.first().map(|s| s.as_str()) {
@@ -32,8 +32,8 @@ fn main() {
         Some("shot") => std::process::exit(shot(&args[1..])),
         _ => {}
     }
-    // через 15 с старт позади и окно открыто: код старта — из памяти (xcyshell_px::shed_code)
-    xcyshell_px::shed_code_later(15);
+    // через 15 с старт позади и окно открыто: код старта — из памяти (yarro_px::shed_code)
+    yarro_px::shed_code_later(15);
     let look = look::Look::load("view");
     i18n::set(&look.lang);
     let paths: Vec<PathBuf> = args.iter().filter(|a| !a.starts_with('-')).map(|a| icons::uri_path(a).unwrap_or_else(|| PathBuf::from(a))).map(|p| if p.is_relative() { std::env::current_dir().unwrap_or_default().join(p) } else { p }).collect();
@@ -79,9 +79,9 @@ fn shot(args: &[String]) -> i32 {
     }
     i18n::set(&look.lang);
     // русская надпись без перевода — ошибка на любом языке, кроме русского; `--fit`: надписи, которым тесно
-    let audit = !matches!(xcyshell_px::i18n::normalize(&lang), "ru" | "");
+    let audit = !matches!(yarro_px::i18n::normalize(&lang), "ru" | "");
     i18n::audit(audit);
-    xcyshell_px::gfx::watch_text(args.iter().any(|a| a == "--fit"));
+    yarro_px::gfx::watch_text(args.iter().any(|a| a == "--fit"));
     let _ = std::fs::create_dir_all(&out);
     let dir = std::env::temp_dir().join(format!("xcy-view-shot-{}", std::process::id()));
     let _ = std::fs::create_dir_all(&dir);
@@ -131,7 +131,7 @@ fn shot(args: &[String]) -> i32 {
         let path = out.join(format!("{target}.png"));
         let _ = image::save_buffer(&path, &rgba, w as u32, h as u32, image::ColorType::Rgba8);
         println!("{}", path.display());
-        for p in xcyshell_px::gfx::fit_report() {
+        for p in yarro_px::gfx::fit_report() {
             println!("  layout [{target}]: {p}");
             bad = 1;
         }
