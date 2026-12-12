@@ -292,8 +292,8 @@ impl Fm {
 /// отпечаток устройств без запуска программ: разделы (/proc/partitions), точки монтирования
 /// (mountinfo), USB (телефоны и камеры появляются там раньше, чем у gio) и подключения gvfs
 fn sig() -> u64 {
-    let mut h = xcyshell_px::FNV0;
-    let mut eat = |b: &[u8]| h = xcyshell_px::fnv(h, b);
+    let mut h = yarro_px::FNV0;
+    let mut eat = |b: &[u8]| h = yarro_px::fnv(h, b);
     for f in ["/proc/partitions", "/proc/self/mountinfo"] {
         eat(&std::fs::read(f).unwrap_or_default());
     }
@@ -351,6 +351,6 @@ mod tests {
         assert_eq!(super::unoctal(r"/mnt/a\134b\011c"), Path::new("/mnt/a\\b\tc"));
         // не код — как есть, без переполнения
         assert_eq!(super::unoctal(r"/mnt/\777\04"), Path::new(r"/mnt/\777\04"));
-        assert!(super::mount_point("/dev/nonexistent-xcyshell").is_none());
+        assert!(super::mount_point("/dev/nonexistent-yarro").is_none());
     }
 }

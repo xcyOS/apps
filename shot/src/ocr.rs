@@ -284,7 +284,7 @@ fn langs() -> Vec<&'static str> {
 /// распознать картинку (PNG, JPEG, WebP — что угодно, что читает image); None — текста нет или
 /// tesseract не справился. Работает долго (доли секунды — секунды): только в нити
 pub fn recognize(img: &image::DynamicImage) -> Option<String> {
-    let dir = xcyshell_px::paths::private_tmp("xcyshell-ocr").ok()?;
+    let dir = yarro_px::paths::private_tmp("yarro-ocr").ok()?;
     let (words, block) = read(img, &dir);
     let _ = std::fs::remove_dir_all(&dir);
     let mut lines: Vec<Vec<(Word, String)>> = vec![];
@@ -424,13 +424,13 @@ fn merge(base: &[Word], eng: &[Word], rus: &[Word]) -> Vec<(Word, String)> {
     out
 }
 
-/// `xcyshell ocr FILE`: текст с картинки в stdout
+/// `yarro ocr FILE`: текст с картинки в stdout
 pub fn cli(args: &[String]) -> i32 {
     let Some(f) = args.first().filter(|a| !a.starts_with('-')) else {
         eprintln!("xcy-shot ocr FILE");
         return 2;
     };
-    if xcyshell_px::paths::find_exe("tesseract").is_none() {
+    if yarro_px::paths::find_exe("tesseract").is_none() {
         eprintln!("xcy-shot: {}", crate::tf!("нужен tesseract (компонент пакет tesseract)", "tesseract is needed (the tesseract package)", "tesseract é necessário (pacote tesseract)"));
         return 1;
     }

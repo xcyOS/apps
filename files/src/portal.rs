@@ -4,7 +4,7 @@
 // запускает `xcy-files --pick …` и ждёт выбранные пути.
 //
 // Подключение: ~/.local/share/xdg-desktop-portal/portals/xcy-files.portal,
-// ~/.config/xdg-desktop-portal/niri-portals.conf (FileChooser=xcyshell), D-Bus-активация из
+// ~/.config/xdg-desktop-portal/niri-portals.conf (FileChooser=yarro), D-Bus-активация из
 // ~/.local/share/dbus-1/services — всё кладёт установщик (шаг «портал»).
 //
 // Новый бинарь (обновление, tools/deploy.sh): `xcy-files --portal-reload` шлёт SIGHUP, портал
@@ -23,7 +23,7 @@ struct FileManager;
 
 /// свой бинарь; после обновления старый файл удалён («… (deleted)») — берём новый по тому же пути
 pub fn exe() -> Option<std::path::PathBuf> {
-    let p = xcyshell_px::paths::self_exe();
+    let p = yarro_px::paths::self_exe();
     Some(if p.exists() { p } else { "xcy-files".into() })
 }
 
@@ -129,7 +129,7 @@ impl Drop for Busy {
             let _ = std::thread::Builder::new().name("shed".into()).spawn(|| {
                 std::thread::sleep(Duration::from_secs(30));
                 if BUSY.load(Ordering::SeqCst) == 0 {
-                    xcyshell_px::shed_code();
+                    yarro_px::shed_code();
                 }
             });
         }
@@ -151,13 +151,13 @@ fn reexec_if_idle() {
 pub fn reload() -> i32 {
     let me = std::process::id();
     // только портал из этого же файла: копия из другой установки (пакет, чужой HOME) — не наша
-    let mine = xcyshell_px::paths::self_exe();
+    let mine = yarro_px::paths::self_exe();
     let same = |p: &u32| {
         let Ok(e) = std::fs::read_link(format!("/proc/{p}/exe")) else { return false };
         let s = e.to_string_lossy();
         std::path::Path::new(s.strip_suffix(" (deleted)").unwrap_or(&s)) == mine
     };
-    let running = || xcyshell_px::paths::pids("xcy-files", "--portal").into_iter().filter(|p| *p != me && same(p)).collect::<Vec<u32>>();
+    let running = || yarro_px::paths::pids("xcy-files", "--portal").into_iter().filter(|p| *p != me && same(p)).collect::<Vec<u32>>();
     let pids = running();
     for p in &pids {
         unsafe { libc::kill(*p as i32, libc::SIGHUP) };
@@ -351,7 +351,7 @@ pub fn serve() -> i32 {
     let _keep = conn;
     // старт позади: код окна файлов, который порталу не нужен, — из памяти (5 МБ → ~1)
     std::thread::sleep(std::time::Duration::from_secs(2));
-    xcyshell_px::shed_code();
+    yarro_px::shed_code();
     loop {
         let mut sig = 0;
         if unsafe { libc::sigwait(&hup, &mut sig) } == 0 && sig == libc::SIGHUP {

@@ -1,8 +1,8 @@
 # xcyOS apps
 
-The apps of the xcyOS desktop (xcywm + xcyshell): small Wayland programs with their own pixel
-renderer, no toolkit, a few megabytes each. They follow the xcyshell look and language
-(`~/.config/xcyshell/style.json`) and work on any Wayland compositor.
+The apps of the xcyOS desktop (syndr + yarro): small Wayland programs with their own pixel
+renderer, no toolkit, a few megabytes each. They follow the yarro look and language
+(`~/.config/yarro/style.json`) and work on any Wayland compositor.
 
 | app | what it is |
 |---|---|
@@ -15,8 +15,8 @@ The login screen lives in its own repository, [xcyOS login](https://github.com/x
 
 ## Build
 
-One Cargo workspace. The shared renderer is `xcyshell-px`, taken from
-[xcyshell](https://github.com/xcyOS/xcyshell) at a pinned commit.
+One Cargo workspace. The shared renderer is `yarro-px`, taken from
+[yarro](https://github.com/xcyOS/yarro) at a pinned commit.
 
 ```sh
 cargo build --release          # all four

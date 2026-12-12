@@ -8,7 +8,7 @@ pub use crate::draw::paint;
 use crate::app::{App, Msg};
 use smithay_client_toolkit::seat::keyboard::{KeyEvent, Keysym};
 use std::collections::HashMap;
-use xcyshell_px::gfx::{Canvas, Img, C, R};
+use yarro_px::gfx::{Canvas, Img, C, R};
 use std::path::PathBuf;
 use std::rc::Rc;
 use std::time::Instant;
@@ -89,7 +89,7 @@ pub struct Snap {
 }
 
 impl Snap {
-    pub fn colors(t: &xcyshell_px::theme::Theme) -> [C; 6] {
+    pub fn colors(t: &yarro_px::theme::Theme) -> [C; 6] {
         [t.red, C::hex(0xffffff), C::hex(0x0b0909), t.ok, t.warn, C::hex(0x3a9fd0)]
     }
     pub(crate) fn cur_sel(&self, out: &str) -> Option<R> {
@@ -98,10 +98,10 @@ impl Snap {
 }
 
 impl Snap {
-    /// для `xcyshelld shot`: «рабочий стол» из полос, выделение и пара меток
+    /// для `yarrod shot`: «рабочий стол» из полос, выделение и пара меток
     /// снимок для `shot`: шахматка с «окном» или настоящий кадр (`shot --frame`, картинки README);
     /// разметка задана для 1280×720 и масштабируется под кадр
-    pub fn mock(w: i32, h: i32, edit: bool, t: &xcyshell_px::theme::Theme, frame: Option<Vec<u32>>) -> Snap {
+    pub fn mock(w: i32, h: i32, edit: bool, t: &yarro_px::theme::Theme, frame: Option<Vec<u32>>) -> Snap {
         let px = frame.unwrap_or_else(|| {
             let mut px = vec![0u32; (w * h) as usize];
             for y in 0..h {
@@ -228,7 +228,7 @@ fn in_corner(x: i32, y: i32, w: i32, h: i32) -> bool {
 }
 
 pub(crate) fn file_name(prefix: &str) -> String {
-    let tm = xcyshell_px::time::local_now();
+    let tm = yarro_px::time::local_now();
     format!("{prefix}-{:04}-{:02}-{:02}_{:02}-{:02}-{:02}.png", tm.year, tm.mon, tm.day, tm.hour, tm.min, tm.sec)
 }
 
@@ -240,7 +240,7 @@ impl App {
             return;
         }
         let outs: Vec<String> = imgs.keys().cloned().collect();
-        let mut sn = Snap { imgs: imgs.into_iter().map(|(k, v)| (k, Rc::new(v))).collect(), mode, sel: None, drag: None, tool: Tool::Select, color: 0, size: 4, marks: vec![], redo: vec![], ptr: None, flash: None, wins, busy: false, hint: None, ocr: xcyshell_px::paths::find_exe("tesseract").is_some(), qr: xcyshell_px::paths::find_exe("zbarimg").is_some(), pick: (mode == Mode::Pick).then(crate::pick::PickState::load) };
+        let mut sn = Snap { imgs: imgs.into_iter().map(|(k, v)| (k, Rc::new(v))).collect(), mode, sel: None, drag: None, tool: Tool::Select, color: 0, size: 4, marks: vec![], redo: vec![], ptr: None, flash: None, wins, busy: false, hint: None, ocr: yarro_px::paths::find_exe("tesseract").is_some(), qr: yarro_px::paths::find_exe("zbarimg").is_some(), pick: (mode == Mode::Pick).then(crate::pick::PickState::load) };
         let focus = self.focus_out(&outs);
         if mode == Mode::Screen {
             let (w, h) = self.output_size(&focus);
@@ -700,7 +700,7 @@ impl App {
         let mut png = vec![];
         image::codecs::png::PngEncoder::new(&mut png).write_image(&rgba, w as u32, h as u32, image::ExtendedColorType::Rgba8).ok()?;
         // миниатюра для уведомления
-        let thumb = image::RgbaImage::from_raw(w as u32, h as u32, rgba).map(|i| xcyshell_px::icons::fit_in(i, crate::notify::THUMB_W, crate::notify::THUMB_H));
+        let thumb = image::RgbaImage::from_raw(w as u32, h as u32, rgba).map(|i| yarro_px::icons::fit_in(i, crate::notify::THUMB_W, crate::notify::THUMB_H));
         Some((png, thumb?))
     }
 
@@ -720,7 +720,7 @@ impl App {
                 return;
             }
             // снимок экрана — только в свой каталог 0700, не в общий /tmp
-            let Ok(dir) = xcyshell_px::paths::private_tmp("xcyshell-read") else {
+            let Ok(dir) = yarro_px::paths::private_tmp("yarro-read") else {
                 let _ = tx.send(Msg::SnapText(qr, None));
                 return;
             };
@@ -832,7 +832,7 @@ impl App {
             _ => crate::i18n::tr("скриншот в буфере обмена"),
         }
         .to_string();
-        let body = path.as_ref().map(|p| xcyshell_px::paths::pretty(p)).unwrap_or_default();
+        let body = path.as_ref().map(|p| yarro_px::paths::pretty(p)).unwrap_or_default();
         self.work(move || announce(&summary, &body, &thumb, path));
     }
 
@@ -874,7 +874,7 @@ pub(crate) fn announce(summary: &str, body: &str, thumb: &Img, path: Option<Path
 /// миниатюра для уведомления из готового PNG (снимок окна приходит от niri уже файлом)
 pub(crate) fn thumb_of_png(png: &[u8]) -> Option<Img> {
     let img = image::load_from_memory(png).ok()?.to_rgba8();
-    Some(xcyshell_px::icons::fit_in(img, crate::notify::THUMB_W, crate::notify::THUMB_H))
+    Some(yarro_px::icons::fit_in(img, crate::notify::THUMB_W, crate::notify::THUMB_H))
 }
 
 /// записать в новый файл: имя занято — «имя-2.png», «имя-3.png»… (create_new: и другой процесс не перехватит)

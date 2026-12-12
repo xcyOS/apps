@@ -16,7 +16,7 @@ pub fn is_image(p: &Path) -> bool {
 pub fn siblings(p: &Path) -> Vec<PathBuf> {
     let dir = if p.is_dir() { p.to_path_buf() } else { p.parent().map(|d| d.to_path_buf()).unwrap_or_default() };
     let mut v: Vec<PathBuf> = std::fs::read_dir(&dir).map(|r| r.flatten().map(|e| e.path()).filter(|p| p.is_file() && is_image(p)).collect()).unwrap_or_default();
-    v.sort_by(|a, b| xcyshell_px::paths::natural(&a.file_name().unwrap_or_default().to_string_lossy(), &b.file_name().unwrap_or_default().to_string_lossy()));
+    v.sort_by(|a, b| yarro_px::paths::natural(&a.file_name().unwrap_or_default().to_string_lossy(), &b.file_name().unwrap_or_default().to_string_lossy()));
     v
 }
 
@@ -129,13 +129,13 @@ pub fn save(pic: &Pic, to: &Path) -> Result<(), String> {
     std::fs::rename(&tmp, to).map_err(|e| e.to_string())
 }
 
-/// в корзину freedesktop: общая с xcy-files (xcyshell_px::trash: своя корзина на чужом диске — только
+/// в корзину freedesktop: общая с xcy-files (yarro_px::trash: своя корзина на чужом диске — только
 /// настоящая папка 0700, запись о файле создаётся первой и атомарно)
 pub fn trash(p: &Path) -> Result<(), String> {
-    match xcyshell_px::trash::put(p) {
+    match yarro_px::trash::put(p) {
         Ok(_) => Ok(()),
-        Err(xcyshell_px::trash::PutErr::NoTrash) => Err(crate::i18n::tr("корзина недоступна").to_string()),
-        Err(xcyshell_px::trash::PutErr::Io(e)) => Err(e.to_string()),
+        Err(yarro_px::trash::PutErr::NoTrash) => Err(crate::i18n::tr("корзина недоступна").to_string()),
+        Err(yarro_px::trash::PutErr::Io(e)) => Err(e.to_string()),
     }
 }
 

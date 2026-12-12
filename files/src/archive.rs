@@ -136,10 +136,10 @@ mod tests {
     /// настоящий архив: список приходит из bsdtar (пропускается, если его нет)
     #[test]
     fn a_real_archive_is_listed_without_blocking() {
-        if xcyshell_px::paths::find_exe("bsdtar").is_none() {
+        if yarro_px::paths::find_exe("bsdtar").is_none() {
             return;
         }
-        let d = xcyshell_px::paths::private_tmp("archive-test").unwrap();
+        let d = yarro_px::paths::private_tmp("archive-test").unwrap();
         std::fs::create_dir_all(d.join("src/inner")).unwrap();
         std::fs::write(d.join("src/inner/a.txt"), "a").unwrap();
         std::fs::write(d.join("src/b.txt"), "b").unwrap();

@@ -7,7 +7,7 @@ use std::path::PathBuf;
 use std::process::{Command, Stdio};
 
 fn state_file() -> PathBuf {
-    PathBuf::from(std::env::var("XDG_RUNTIME_DIR").unwrap_or_else(|_| "/tmp".into())).join("xcyshell-record.pid")
+    PathBuf::from(std::env::var("XDG_RUNTIME_DIR").unwrap_or_else(|_| "/tmp".into())).join("yarro-record.pid")
 }
 
 fn alive(pid: i32) -> bool {
@@ -31,9 +31,9 @@ fn say(summary: &str, body: &str) {
 fn out_dir(cfg: &Cfg) -> PathBuf {
     let d = cfg.record_dir.trim();
     if d.is_empty() {
-        xcyshell_px::paths::home().join("Videos")
+        yarro_px::paths::home().join("Videos")
     } else {
-        xcyshell_px::paths::expand(d)
+        yarro_px::paths::expand(d)
     }
 }
 
@@ -86,7 +86,7 @@ pub fn run(args: &[String], cfg: &Cfg) -> i32 {
         say(select("запись не идёт", "no recording in progress"), "");
         return 1;
     }
-    if !xcyshell_px::paths::find_exe("wf-recorder").is_some() {
+    if !yarro_px::paths::find_exe("wf-recorder").is_some() {
         say(select("запись экрана не установлена", "screen recording is not installed"), select("нужна программа wf-recorder (sudo dnf install wf-recorder)", "needs wf-recorder (sudo dnf install wf-recorder)"));
         return 1;
     }
@@ -106,7 +106,7 @@ pub fn run(args: &[String], cfg: &Cfg) -> i32 {
     }
     let dir = out_dir(cfg);
     let _ = std::fs::create_dir_all(&dir);
-    let tm = xcyshell_px::time::local_now();
+    let tm = yarro_px::time::local_now();
     let file = dir.join(format!("{}-{:04}-{:02}-{:02}_{:02}-{:02}-{:02}.mp4", cfg.prefix, tm.year, tm.mon, tm.day, tm.hour, tm.min, tm.sec));
     let mut c = Command::new("wf-recorder");
     c.arg("-f").arg(&file);

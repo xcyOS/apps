@@ -9,7 +9,7 @@
 //   xcy-files --portal                бэкенд org.freedesktop.impl.portal.FileChooser и
 //                                      org.freedesktop.FileManager1 («показать в папке»)
 //   xcy-files --props ФАЙЛ…           свойства файлов
-//   xcy-files --unlock /dev/…         пароль зашифрованного диска (спрашивает и xcyshell-agents)
+//   xcy-files --unlock /dev/…         пароль зашифрованного диска (спрашивает и yarro-agents)
 //   xcy-files shot [ЦЕЛЬ…] [--lang en] [-o ПАПКА]   снимки окна в PNG без Wayland
 
 mod setup;
@@ -46,7 +46,7 @@ mod trash;
 mod watch;
 mod wayland;
 
-pub use xcyshell_px::{font, gfx, icons, look, paths, theme, ui};
+pub use yarro_px::{font, gfx, icons, look, paths, theme, ui};
 
 use std::path::PathBuf;
 
@@ -123,9 +123,9 @@ fn put_picked(v: &[PathBuf], filter: usize, null: bool) {
 }
 
 fn main() {
-    xcyshell_px::paths::migrate_legacy();
+    yarro_px::paths::migrate_legacy();
     let args: Vec<String> = std::env::args().collect();
-    if let Some(c) = xcyshell_px::install::dispatch(&setup::SPEC, &args[1..]) {
+    if let Some(c) = yarro_px::install::dispatch(&setup::SPEC, &args[1..]) {
         std::process::exit(c);
     }
     match args.get(1).map(|s| s.as_str()) {
@@ -142,8 +142,8 @@ fn main() {
         Some("--portal-reload") => std::process::exit(portal::reload()),
         _ => {}
     }
-    // через 15 с старт позади и окно открыто: код старта — из памяти (xcyshell_px::shed_code)
-    xcyshell_px::shed_code_later(15);
+    // через 15 с старт позади и окно открыто: код старта — из памяти (yarro_px::shed_code)
+    yarro_px::shed_code_later(15);
     let look = look::Look::load("files");
     i18n::set(&look.lang);
     let cfg = cfg::Cfg::load();
