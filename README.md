@@ -23,8 +23,11 @@ cargo build --release          # all four
 cargo test --release
 ```
 
-On xcyOS the package manager installs and updates them (`xbps-install xcy-apps`); they do not
-update themselves.
+On xcyOS the package manager installs and updates them (`xbps-install xcy-apps`, or one of
+`xcy-files`, `xcy-view`, `xcy-play`, `xcy-shot`); they do not update themselves. They are part of
+the premier image (syndr, yarro, xcy-login), where `xcy-files` is the file dialog of every app:
+xcyOS's `syndr-portals.conf` picks it for `org.freedesktop.impl.portal.FileChooser`, with GTK as the
+fallback.
 
 ## Credits
 
